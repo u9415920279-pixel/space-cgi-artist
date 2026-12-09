@@ -4,3 +4,4 @@
 - 0.2.0 (2026-12-09): figure-drawing rules from artists (proportions, contrapposto, look-up pose, walk, astronaut sizes, small-size technique); figure2d.py is now a posable 3D mannequin with 7 poses.
 - 0.3.0 (2026-12-09): modeling techniques + 10-exercise curriculum (7 tutorials read from frames); sound and music rules (3 leading videos measured, mixing studies).
 - 0.3.1 (2026-12-09): tested rules from our own Shorts analytics (end retention + rewatch, worst formats).
+- 0.4.0 (2026-12-09): camera realism (captured-not-rendered checklist, eye vs camera, camera rig).

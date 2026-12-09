@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.3.1, 2026-12-09)
+# Space CGI Artist (living skill, v0.4.0, 2026-12-09)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -82,6 +82,18 @@ STUDIED (8 tutorials), not yet A/B tested on our scenes:
 - Rock shading: Pointiness -> ColorRamp for dark crevices and light ridges; Gabor texture for wind ripples.
 - Shadow terminator geometry offset ~0.1 against faceting at very low sun.
 - 5.x API: scene.compositing_node_group (not scene.node_tree); Sky texture MULTIPLE_SCATTERING; Boolean FLOAT solver.
+
+## 3a. Looking captured, not rendered (camera realism)
+STUDIED (3 lessons, one by a VFX compositing supervisor):
+- "Too clean, too perfect, too digital" means a missing camera behaviour, not missing model detail. A real camera
+  adds lens distortion, depth of field, contrast, flare, softness, colour shifts, sensor grain, motion blur.
+- A fake-looking render is often fixed by lower saturation + more contrast; real light is never one even colour.
+- Finish every frame like a camera: luma grain (strongest in mid-tones), vignette, slight chromatic aberration,
+  bloom/streaks only for point-like lights, optional tiny barrel distortion. If the shot is meant as the human EYE
+  (e.g. eclipse adaptation), keep lens effects out and add only faint grain.
+- Camera rig: Focal Target empty (Damped Track, -Z) + Focal Point empty for DOF (Copy Location with offset) +
+  Follow Path ABOVE Damped Track in the constraint stack; high curve resolution; animate Evaluation Time so the camera
+  eases, lags and catches up instead of moving at constant speed.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
