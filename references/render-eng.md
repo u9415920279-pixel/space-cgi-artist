@@ -1,0 +1,54 @@
+# Cycles render engineering on a weak CPU
+
+Studied 2026-12-09 (one study agent, then a sceptic checked every rule against primary sources: 12 of 20 confirmed as written, 7 corrected - the corrected wording is used here - 1 left marked unverifiable). "(to test)" = not yet tried in our own pipeline; rules that worked in our renders move to SKILL.md section 3d as TESTED.
+
+STUDIED + checked against primary sources (2026-12-09):
+- Light mixing: if only light strength/colour changes, render one plate per light (or Cycles light groups: ViewLayer.lightgroups.add(name=), Object/World.lightgroup) and sum c_i(t) x P_i in scene-linear EXR. 720 frames cost K renders. Light-group passes are NOT denoised by Cycles. No moving shadows. [Manual Light Groups; Cycles pass.cpp] (to test)
+- Moving sun: keyframe plates every step <= the sun's diameter (Earth 0.533 deg, Mars 0.32-0.39 deg) + linear crossfade. Edge shift and penumbra are both d x angle (10 m rock on Mars: 6.1 cm). 10 deg sweep = 20 plates (Earth) / 30-33 (Mars) = 22-36x. Same seed on all plates. [NASA Sun/Mars fact sheets] (to test)
+- Static plate + moving layer: ground in a holdout collection (LayerCollection.holdout), mover cropped with render.use_border + use_crop_to_border + film_transparent. Speed-up = T_full / (T_fixed + T_full x border area): about 10x with one process per frame, more only in a persistent process. [API RenderSettings] (to test)
+- Zoom = 2D crop of an overscanned plate. Truck/dolly smear = f_px x b x (1/d_near - 1/d_far). With 24 mm on the 1920 px side (f = 1280 px), keep sideways moves <= 3 px x d / 1280: 1.2 cm with rocks at 5 m. [pinhole geometry] (to test)
+- No temporal denoiser on CPU: denoise_animation's temporal flag is read only by OptiX. OIDN RT "is not temporally stable". DLSS (5.3) is viewport-only, NVIDIA-only. Fight flicker with plates, samples and clamping. [Cycles denoising.cpp; OIDN README; RN 5.3]
+- Seed: the manual recommends use_animated_seed = True for animations. A fixed seed for a locked-off, denoised static ground is only a hypothesis; adopt it if low-pass flicker <= 1/3 of the animated-seed run. Guiding is deterministic by default. [Manual Sampling] (to test)
+- Final renders (-b) always build a static BVH. debug_use_spatial_splits = True = Embree HIGH build (slower build, faster tracing on mixed big/small triangles). On CPU only spatial splits and compact BVH apply. Render all frames in ONE process with render.use_persistent_data = True. [Cycles sync.cpp, embree.cpp; Manual Performance] (to test)
+- Resumable plates: use_adaptive_sampling False, use_sample_subset True, sample_offset = k x L, sample_subset_length = L, multilayer EXR + denoising_store_passes. Then bpy.ops.cycles.merge_images (2 inputs per call, weighted by cycles.<layer>.samples metadata) and bpy.ops.cycles.denoise_animation(input_filepath=, output_filepath=). N chunks = noise / sqrt(N). [Cycles merge.cpp, operators.py] (to test)
+- Measure before tuning: view_layer.cycles.pass_render_time (5.0+, CPU only, ms per pixel) and pass_debug_sample_count. filter_width, sampling pattern and texture limit/cache do not speed up procedural scenes. [RN 5.0; properties.py; OIDN README]
+- Shader LOD: Mix Shader Fac = Light Path "Is Camera Ray", cheap BSDF in input 1, full shader in input 2. Cycles SVM skips the zero-weight branch and its own nodes. [Cycles svm.cpp] (to test: speed-up unmeasured)
+- Fireflies: sample_clamp_indirect ~4 (default 10), direct 0. Caustics default ON: set caustics_reflective and caustics_refractive False. Filter Glossy (blur_glossy, default 1.0) also cuts glossy noise. [Manual Reducing Noise; properties.py]
+- Light tree (default ON): keep it on whenever emissive meshes light the scene ("significantly reduce noise", longer per sample). Set emission_sampling = 'NONE' on emitters that light nothing important. [Manual Sampling > Lights]
+- Adaptive subdivision (5.x): the size is on the Subdivision Surface modifier (adaptive_subdivision, adaptive_space 'PIXEL', adaptive_pixel_size 1.0). scene.cycles.dicing_rate is only a multiplier. Use a fixed scene.cycles.dicing_camera for moving shots. Instanced rocks: adaptive_space 'OBJECT' + adaptive_object_edge_length. [Manual Subdivision; RN 5.0]
+- Tiles: frames larger than tile_size (default 2048) write a float32 EXR of all passes to the temp folder: ~0.66 GB at 2160x3840, ~0.29 GB at 2560x1440. On a full disk set tile_size >= the longest side (max 8192). [Cycles tile.cpp; RN 5.0]
+- Windows QoS: a minimized or fully hidden launching window -> Low QoS; on battery that means E-cores at the most efficient frequency. Render on mains with the window visible, never at below-normal priority. [Microsoft Learn QoS] (to test)
+- 15 W base / 55 W turbo laptop chip: time A/B tests after >= 3 min warm-up, interleaved A B A B, medians of frames 2..n. [Intel spec]
+- EEVEE on an Intel iGPU: not for finals. GPU-only (no CPU path), driver-managed memory, shares RAM and power with Cycles. [Manual EEVEE Limitations]
+- Do not bake ground-level landscapes: the pixel footprint is 3.9 x 11.5 mm at 5 m (24 mm, 1920 px). 4096^2 over 1 km = 24 cm texels (62x too coarse), and 8192^2 float = 1.07 GB. Bake only hero props. [geometry, recomputed]
+- Do not use 12 fps + ffmpeg minterpolate (block matching, defaults 16 px blocks / 32 px search): risk to edges, stars and grain. Use light mixing or analytic layer motion; add grain after any interpolation. [ffmpeg minterpolate help]
+
+## Also found by the sceptic (not in the first note)
+- Adaptive subdivision on instanced rocks: PIXEL space dices from the original object's position. The manual and 5.0 notes say to use adaptive_space='OBJECT' + adaptive_object_edge_length for instances (also saves memory).
+- QoS has two more traps. On battery Windows lowers the foreground app to Medium QoS after user inactivity (registry DisableUserPresenceQos). Threads at reduced priority are heuristically given lower QoS, so never start Blender at below-normal priority (Microsoft Learn QoS).
+- Caustics default to ON (caustics_reflective = caustics_refractive = True), and Filter Glossy (scene.cycles.blur_glossy, default 1.0) is the manual's documented firefly control for glossy paths. R12 should set both caustics flags False and use blur_glossy.
+- A crossfade (R3) between plates with independent noise lowers noise variance mid-blend, so residual noise pulses at the plate rate. Render all keyframe plates with one fixed seed and denoise each, or test the blend with the low-pass flicker metric.
+- The multi-tile float EXR cache goes to Blender's temp folder on the system drive. With ~2.5 GB free, any frame side > tile_size (default 2048) risks a disk-full failure mid-render: raise tile_size or check free space first. The manual notes tile size also affects speed (2048 'a good balance').
+
+## Exercises (pass or fail from one picture)
+- E1 720 frames from 2 renders: Sheet of frames 0/360/719 plus difference of frames 400 and 401 on the ground amplified x32: the difference panel is flat grey (no blotches, no rock outlines) and the light change is continuous
+- E2 Sun sweep by keyframes: 4x zoom of one rock shadow edge at a frame midway between keyframes beside the true render: one soft edge, no double edge or step, position within 1 px
+- E3 Dolly by projection: Last frame beside a true render: no smeared streaks wider than 3 px behind any rock, horizon identical within 1 px
+- E4 Budget frame: Log shows <= 60 s per frame averaged over the shot and crops pass PSNR >= 38 dB, SSIM >= 0.98 vs the 256-spp reference
+
+## Blender 5.3.0 API checks (run in Blender, factory startup, 2026-12-09)
+- TRUE: Sample subset properties exist for resumable chunked plates (R8)
+- TRUE (checked by hand): Cycles operators merge_images and denoise_animation are registered (R8)
+- TRUE: Animated seed is off by default and deterministic guiding is on by default (R6)
+- TRUE: Indirect clamp defaults to 10, direct clamp to 0 (R12)
+- TRUE: Caustics are ON by default, so 'caustics off' must be set explicitly (R12)
+- TRUE: tile_size default 2048, max 8192, so 4096 for a one-tile 4K frame is allowed (R14)
+- TRUE: Light tree is on by default (R11)
+- TRUE: material.cycles.emission_sampling has NONE, default AUTO (R11)
+- TRUE: view_layer.cycles has Render Time, Sample Count and Store Denoising passes (R9, R8)
+- TRUE with the right names: In 5.x adaptive subdivision lives on the Subdivision Surface modifier with PIXEL/OBJECT space (R13 correction) -> SubsurfModifier.use_adaptive_subdivision (default False), adaptive_space PIXEL/OBJECT, adaptive_pixel_size, adaptive_object_edge_length; scene.cycles keeps dicing_rate, preview_dicing_rate, max_subdivisions, dicing_camera, offscreen_dicing_scale.
+- TRUE: Scene dicing settings exist; max_subdivisions default 12 (R13)
+- TRUE: Holdout collections and crop-to-border exist for the moving-layer trick (R1)
+- TRUE: Light groups: ViewLayer.lightgroups, Object.lightgroup, World.lightgroup (R2)
+- TRUE: Spatial splits and persistent data exist (R5)
+- TRUE: Bake view_from ACTIVE_CAMERA and Image Texture Cubic interpolation exist (R19, Recipe D)

@@ -1,0 +1,54 @@
+# Volumes, haze and atmosphere
+
+Studied 2026-12-09 (one study agent, then a sceptic checked every rule against primary sources: 13 of 25 confirmed as written, 5 corrected - the corrected wording is used here - 7 left marked unverifiable). "(to test)" = not yet tried in our own pipeline; rules that worked in our renders move to SKILL.md section 3d as TESTED.
+
+STUDIED + checked against primary sources (2026-12-09):
+- Cycles 5.x volumes use unbiased null scattering by default; `scene.cycles.volume_biased = True` brings back step rate / max steps (default 1024) [5.0 release notes, Cycles properties.py].
+- Volume cost: a constant-density volume is shaded once (analytic exp(-sigma t)), the cheapest haze. A density driven by Position or noise costs about (density range inside each octree node) x path length per shadow ray. Empty space is skipped. Measure with the Volume Majorant pass (`view_layer.cycles.use_pass_volume_majorant`) [Cycles shade_volume.h] (to test).
+- No world volume in daylight: it disables the world surface shader and sun lights. Use a box mesh around the scene; volume meshes closed, manifold, normals out [Blender manual, Volume].
+- `volume_bounces` 0 (default) = single scattering: right for haze with tau < 1 and the Enceladus plume, wrong for clouds (they need many bounces). `material.cycles.volume_sampling` 'DISTANCE' for sun-lit volumes, 'EQUIANGULAR' for a lamp inside the fog, 'MULTIPLE_IMPORTANCE' (default) for mixed [manual, properties.py].
+- Density with 1 BU = 1 m is extinction in 1/m. Volume Scatter: extinction = Color x Density, albedo 1. Principled Volume: extinction = Density, albedo = Color (default 0.5 = half absorbed). For haze use Volume Scatter white or Principled Color >= 0.9 [Cycles OSL nodes].
+- Haze density = 3.912 / V (Koschmieder 2%): 5 km 7.8e-4, 20 km 1.96e-4, 50 km 7.8e-5, 150 km 2.6e-5 /m; pure air 1.16e-5. From a weather-report visibility (WMO 5%) use 3.0 / V. Contrast left exp(-beta d): 38% at V/4, 14% at V/2 [Koschmieder; WMO-No. 8].
+- Longest sky path = sqrt(pi R H / 2): Earth haze (H 1.2 km) 110 km, Earth air (8 km) 283 km, Mars dust (11 km) 242 km = airmass 22 [Chapman approx.].
+- Phase 'MIE' is a fit to Mie for WATER droplets, Diameter 0-50 um (about 2 x r_eff): fog, cloud, ice grains. Not for dust: mix two HG lobes (Mix Shader) or use 'DRAINE' [Cycles volume_util.h; Jendersie & d'Eon 2023].
+- Plume phase (Cycles MIE fit, Diameter 6): brightness ratio 20 deg vs 90 deg from the Sun = 131x; plain HG g 0.8 only 42x. Put the Sun 10-35 deg from the plume, just out of frame [volume_util.h, recomputed] (to test).
+- Fog in comp from the Mist pass, not Depth: Mist = true camera distance, anti-aliased, sky = 1; Depth = camera Z from the first sample only. LINEAR falloff, start 0, depth D: distance = mist x D. Render Mist with haze volumes and alpha cards OFF (Mist is weighted by transmittance). Write it as 32-bit float EXR, or set the File Output node's `save_as_render = False` [Cycles data_passes.h; manual Passes] (to test).
+- Height fog along a ray: tau = beta0 exp(-(z_c - z0)/H) x s x (1 - e^-k)/k, k = d_z s / H (|k| < 1e-4: 1 - k/2); C = C e^-tau + C_air (1 - e^-tau). Flat-Earth: for terrain beyond ~50 km subtract the drop d^2/2R [derivation].
+- Light shafts as a post-process (radial blur toward the Sun with decay): mask shafts off the foreground, render ~10% overscan against edge flicker, fade out as the Sun goes toward 90 deg off-axis [Mitchell, GPU Gems 3 ch. 13].
+- Stacked alpha cards: each needs one transparent bounce; `transparent_max_bounces` default 8 [properties.py].
+- Cloud extinction = 3 LWC / (2 rho_w r_eff): fog 0.015-0.056, stratus 0.047, fair cumulus 0.045, towering cumulus 0.125 /m. Base vs lit top = T/(1-T) with T = 2/(2 + tau(1-g)): 500 m cumulus base ~0.6 stops darker, 2 km tower ~4 stops [Hansen & Travis; two-stream].
+- Enceladus plume: ice grains median radius ~3 um, mean speed ~35 m/s (apex ~5 km), brightness scale height 18-20 km, escape 235-239 m/s; ~100 jets on 4 fractures, many really curtains; several times brighter near apocentre [Ingersoll & Ewald 2011; Porco 2014; Spitale 2015; Hedman 2013].
+- Mars dust: r_eff 1 um (northern summer) to 2 um (dust lifting); beta0 = tau / 11 km: tau 0.5 = 4.5e-5 /m (visual range 86 km); slant tau = tau x min(1/sin(elev), 21.9) [Lemmon 2015].
+- Mars blue sunset glow in numpy: glow_c = albedo_c x HG(theta, g_c), (albedo, g) R 0.92/0.74, G 0.85/0.77, B 0.72/0.83, gives B/R 1.87/1.71/1.51/1.32 at 2/4/6/8 deg from the Sun, 0.59 at 30 [NASA PIA19400 mechanism; recomputed] (to test).
+- Sun `energy` is W/m2: Saturn ~14.9 (13.3-16.7 over its orbit), angle 0.00097 rad; Mars 586 (490-714), angle 0.0061 rad [API SunLight; inverse square].
+- 5.x compositor: `scene.compositing_node_group` deprecated since 5.0 (removal 6.0). New: `eff = scene.compositor_effects.new(name); eff.node_group = tree; eff.enable_for_render = True` (default False). `material/world.use_nodes` are no-ops [API Scene, SceneCompositorEffect] (to test).
+
+## Also found by the sceptic (not in the first note)
+- Volume Majorant pass (view_layer.cycles.use_pass_volume_majorant, 'majorant transmittance'): -ln(pass) is roughly the expected tracking steps per pixel, a direct volume-cost meter for tests T1/T5. Volume Scatter / Volume Transmit passes let a real Cycles haze be split from the plate and graded in comp without re-rendering.
+- Cycles 5.x cost model: constant-density volumes are shaded once and attenuated analytically, so the homogeneous haze box is much cheaper than any Position- or noise-driven one. Heterogeneous shadow rays use residual ratio tracking with about (sigma_max - sigma_min) x length steps per octree node. Steps are hard-capped at 1024 in the kernel.
+- The Mist pass is weighted by path throughput x alpha in the kernel, so a haze volume box or alpha cards in front bias it toward 1. Render Mist without volumes and cards. The File Output node's own save_as_render defaults to True, so write data passes as 32-bit float EXR (readable with OpenImageIO).
+- scene.compositor_effects.new() returns an effect whose enable_for_render defaults to False. The new compositor path must set it to True or the File Output never runs at render time.
+- Visibility values from weather reports are WMO meteorological optical range (5% threshold): beta = 3.0/V, not 3.912/V. Also, the flat-Earth height fog overestimates haze beyond ~50 km (Earth drop 196 m at 50 km, 785 m at 100 km against H = 1.2 km).
+
+## Exercises (pass or fail from one picture)
+- E1 Three ridges in haze: Ridge-to-sky contrast falls 1 : 0.6 : 0.1 within +-30% (exp(-beta d) = 0.91, 0.56, 0.10); far ridge hue within 10 deg of the horizon sky hue; haze visibly brighter toward the Sun; darkest 1% at 20-50/255; no banding in the sky gradient.
+- E2 Backlit jets of Enceladus: Straight fans, full opening 10-14 deg, no curls; core brightness halves every 3.5-5.5 km (e-fold 5-8 km); jet base >= 1.5 stops under the clipped sunlit ice; sky darkest 1% <= 10/255; a second frame with the Sun behind the camera shows the plume at <= 5% of the backlit brightness.
+- E3 Blue sunset on Mars: Blue/red (linear) 1.5-1.9 at 2 deg, 1.3-1.7 at 4 deg, 1.1-1.4 at 8 deg above the Sun, <= 0.7 at 30 deg; glow at 4 deg above / 4 deg beside = 1.7-3 (vertical fan); Sun disk 0.35 deg (7.8 px with a 24 mm lens at 1080x1920); far sky butterscotch; hills lifted to 20-50/255.
+- E4 Silver-lined cumulus: Rim within 10 deg of the Sun >= 3 stops brighter than the shadow side; base 1-2.5 stops darker than the top; edge softness 2-6% of the cloud width; three scales of detail readable (about 300 m, 100 m, 30 m); still reads as a cloud at 25% size.
+
+## Blender 5.3.0 API checks (run in Blender, factory startup, 2026-12-09)
+- TRUE: scene.cycles.volume_biased exists and defaults to False (null scattering is the default)
+- TRUE: scene.cycles.volume_bounces defaults to 0 (single scattering)
+- TRUE: Biased-only controls volume_step_rate, volume_preview_step_rate, volume_max_steps (default 1024) still exist
+- TRUE: material.cycles.volume_sampling items and default MULTIPLE_IMPORTANCE
+- TRUE: material.cycles.volume_step_rate and world.cycles.volume_step_size exist
+- TRUE: scene.cycles.transparent_max_bounces defaults to 8
+- TRUE: Volume Scatter .phase has HENYEY_GREENSTEIN (default), FOURNIER_FORAND, DRAINE, RAYLEIGH, MIE
+- TRUE: view_layer.use_pass_mist exists; mist falloff has LINEAR, default QUADRATIC
+- TRUE: scene.compositing_node_group (deprecated alias) and scene.compositor_effects both exist in 5.3
+- TRUE: SceneCompositorEffect has node_group and enable_for_render, which defaults to False
+- TRUE: File Output node has file_output_items; node-level save_as_render defaults True; items also have save_as_render
+- TRUE: view_layer.cycles has Volume Majorant, Volume Scatter and Volume Transmit passes
+- TRUE: Volume Coefficients, Volume Scatter and Principled Volume node types exist
+- TRUE: SunLight.angle/energy, Object.is_holdout, RenderSettings.film_transparent exist
+- TRUE: Noise noise_dimensions '3D', noise_type 'FBM', Map Range interpolation 'SMOOTHSTEP' exist

@@ -1,0 +1,55 @@
+# Colour grade, view transforms and film emulation
+
+Studied 2026-12-09 (one study agent, then a sceptic checked every rule against primary sources: 15 of 27 confirmed as written, 8 corrected - the corrected wording is used here - 4 left marked unverifiable). "(to test)" = not yet tried in our own pipeline; rules that worked in our renders move to SKILL.md section 3d as TESTED.
+
+STUDIED + checked against primary sources (2026-12-09):
+- One view for every shot of a video: AgX. Re-measured with Blender 5.3's own config.ocio: grey 0.18 -> code 118, diffuse white 1.0 -> 197 (Medium High Contrast 207), 99 % at +6.25 stops = scene 13.7 (MHC +5.2 = 6.6). Filmic is deprecated [Blender 5.3 manual; config.ocio].
+- Other views (grey/white codes): Standard 118/255 clips at +2.45 stops and turns a 3200 K disc yellow (hue 31 -> 60 deg at +4); Filmic 128/206; PBR Neutral 105/239, clips at +4.15, for products only; ACES 1.3 91/207; ACES 2.0 89/180; AgX Punchy 88/176 [config.ocio].
+- Saturated lights under AgX lose colour above grey: pure red stays red to +2 stops (202,34,1), salmon at +4; aurora green 79 % sat at 0 stops -> 36 % at +2; a 3200 K disc is cream (230,207,185) at +4. Red aurora peak <= 0.72 linear, green core at 0..+1 stop, sun orange in limb/glow/haze [config.ocio].
+- AgX contrast looks = 0.18*(x/0.18)**c on neutrals, in AgX Log: c 1.2 Medium High; 1.4 High (sat 0.95); 1.57 Very High (sat 0.90); 0.8 Low (sat 1.1). For colours use the OCIO look itself [config.ocio].
+- Render scene-linear EXR and tone-map last: EXR is saved linear with no view, look or exposure applied, so apply lin *= 2**ev yourself [manual: Image Formats, Displays and Views].
+- Exact Blender AgX outside Blender: Blender's bundled PyOpenColorIO, LegacyViewingPipeline(src 'Linear Rec.709', display 'sRGB', view 'AgX', look override): 0.2-0.55 s per 1080x1920 frame, single thread [measured].
+- Blender 5.3 EXR output: image_settings.media_type 'IMAGE', file_format 'OPEN_EXR', color_depth '16' (half: 10-bit mantissa = 1024 steps/stop, error <= 0.049 %, max 65504), exr_codec 'DWAA' for frames, 'ZIP' for stills/mattes. quality 0-100 (default 90) drives DWAA/DWAB; mapping to DWA level (to test) [API ImageFormatSettings; manual].
+- Half overflows above 65504 -> inf: clamp sun discs before writing and before any blur (to test) [IEEE half].
+- Disk: a 1080x1920 half frame is 3.8-6.1 MB ZIP or 0.85-1.0 MB DWAA. 720 frames: 0.6-0.7 GB DWAA vs 2.7-4.4 GB ZIP. A 7-min 2560x1440 video in DWAA is 15-18 GB: finish and delete shot by shot [measured + arithmetic].
+- Pillow (13.0) opens a 16-bit RGB PNG as 8-bit RGB: read 16-bit PNG with PyAV (rgb48le) or OpenImageIO [Pillow docs; tested].
+- 8-bit AgX darks: 10 codes/stop at -5..-4 stops, 6 at -6..-5, 2.7 at -7..-6 (MHC 8/3/1). Night skies need float input + grain >= 0.5 code sigma before 8-bit rounding [config.ocio].
+- Blender Color Balance: OPS = max(x*slope + offset, 0)**power (no upper clamp, no saturation). Strict ASC CDL v1.2 clamps 0-1, then sat with luma 0.2126/0.7152/0.0722. LGG = (((x-1)*(2-lift)+1)*gain)**(1/gamma), neutral at lift 1 [manual; compositor source; OCIO CDLTransform].
+- Toe/shoulder curve f = m*(x/(x+s))**g, out = f*f/(f+t), m and s solved so 0.18 -> 0.18 and white -> 1. Fits AgX within 5.7 codes (g 1.0, t 0.02, white 32) and AgX MHC within 3.4 (g 1.7, t 0, white 13.7). With a 12 % luma inset, pure red bleaches to (247,55,55) at +4 stops [re-measured vs config.ocio].
+- Density saturation V*(rgb/V)**d, V = max channel: (0.5,0.2,0.1) loses 12 % luminance at d 1.25, 22 % at d 1.5 [arithmetic].
+- Halation ring r = 2*d*tan(asin(1/n)): base 100-127 um, n ~1.5 -> 179-233 um = 0.72-0.94 % of a 24.89 mm Super-35 width. Measure on the LONG side: 14-17.5 px on a 1080x1920 Short, 18-23 px at 2560 wide. Kodak negatives have rem-jet anti-halation backing, so keep it subtle (strength 0.1-0.3, to test) [geometry; Kodak 5219 data sheet].
+- Grain scale: 24.89 mm / 1920 px = 13 um per px on a vertical Short (9.7 um at 2560). Amplitude 0.008-0.016 (2-4 codes) after the tone curve, before rounding; keep it mostly luma because YouTube is 4:2:0 (to test after re-encode) [arithmetic; ASC Ad Astra: digital grain laid over CG].
+- Dune: no polariser; a LUT pulled blue out of the sky and rolled off overexposure; blue desaturated again in the final grade; skip-bleach LUT on Arrakis; toe and shoulder treated before film-out [ASC].
+- The Martian: NASA images are neutral-balanced; plates balance-graded first, then one approved Mars sky released to every shot; brown-orange bounce looked wrong in Mars orbit [fxguide, VFX supervisors].
+- Ad Astra: sunlight white near Earth -> orange-red on Mars -> blue-violet at Neptune. Moon chase used IR-pass filters above 850 nm (black sky, near-white ground). LUT = print emulation with extended shadow/highlight detail [ASC].
+- 2001: one point source, lenses stopped down near pinhole, 4 s per frame, black velvet, hand-traced mattes, low grain from B&W separation masters [ASC 1968].
+- ffmpeg: set YUV matrix and tags explicitly (scale out_color_matrix=bt709, -colorspace/-color_primaries/-color_trc bt709); unspecified, the matrix depends on the pixel format (to test with colour patches) [ffmpeg-filters].
+- Eye-POV shots ("what you would see") get no halation, weave or film grain beyond faint luma grain; film emulation only for camera-POV shots.
+
+## Also found by the sceptic (not in the first note)
+- ffmpeg RGB->YUV matrix and colour tags are never set. ffmpeg-filters says the matrix 'depends on the pixel format' when unspecified (BT.601 is common for RGB input). Force scale=out_color_matrix=bt709:out_range=tv plus -colorspace bt709 -color_primaries bt709 -color_trc bt709, and check hue on colour patches after decoding (QA 11 checks only luma).
+- Half-float overflow: scene values above 65504 become inf in a half EXR. A sky-texture sun disc can exceed that, giving inf/NaN blocks in bloom/halation blurs. Clamp emitters (e.g. <= 60000) before writing or blurring, and check that the EXR max is finite.
+- YouTube delivers 4:2:0 chroma: 1-2 px red halation fringes, per-channel (chroma) grain and red caption edges lose half their colour resolution. Keep grain mostly luma (as the skill already says) and judge halation/CA after an encode, not on the PNG.
+- Eye vs camera: 'what you would see' ground-POV shots are a human eye, yet halation, gate weave and film grain are camera/film artefacts. Skill section 3a already says to keep lens effects out of eye shots. Decide camera-POV or eye-POV per shot before applying the film-emulation block.
+- Working colour space: the Blender 5.3 manual offers ACEScg / Linear Rec.2020 working spaces. If a scene uses one, its EXRs are not Linear Rec.709 and Recipe B (src='Linear Rec.709') gives wrong colours. Read the EXR chromaticities attribute with OpenImageIO, or assert the scene's working space, before tone-mapping.
+
+## Exercises (pass or fail from one picture)
+- E1 Aurora still (red fringe over green curtain): Red band hue 0 +-8 deg with saturation >= 0.85 and no pixel with R > 240, G > 120, B > 100; green core saturation >= 0.60; sky luma p1 8-18; no vertical run of identical luma longer than 24 px in the sky.
+- E2 Mars dusk still from a linear EXR: Within 10 deg of the Sun hue 200-230 deg at saturation 0.15-0.45; sky far from the Sun hue 15-40 deg; darkest 1 % has R > G > B with luma 20-45; white-clipped area <= 0.3 % of the frame; one-channel clipping <= 0.10 %.
+- E3 Ice moon in vacuum with Saturn: Luma p1 6-12 and median sky code <= 12; lit ice 180-215 with saturation <= 0.15; ice shadows hue 180-230 deg; Saturn hue 25-45 deg at saturation 0.25-0.50; only speculars above 235.
+- E4 Red-giant beach with three hue zones: Pixels with luma < 60 have mean hue 300-350 deg, luma 90-160 have 15-35 deg, luma > 200 have 40-60 deg; disc core R-B < 60 at luma > 240; share of pixels with saturation > 0.95 and max channel > 128 is <= 0.5 %.
+
+## Blender 5.3.0 API checks (run in Blender, factory startup, 2026-12-09)
+- TRUE: ImageFormatSettings.media_type exists (new in 5.x) and accepts 'IMAGE'
+- TRUE: exr_codec enum contains NONE, ZIP, PIZ, DWAA, DWAB, HTJ2K, ZIPS, RLE, PXR24, B44, B44A
+- TRUE: color_depth enum has '8','10','12','16','32' ('16' = Float Half and '32' = Float Full for OpenEXR)
+- TRUE: ImageFormatSettings.quality is an int 0-100 with default 90 (manual: applies to DWAA/DWAB for EXR)
+- TRUE: ImageFormatSettings.color_management takes 'FOLLOW_SCENE' or 'OVERRIDE'
+- TRUE: ImageFormatSettings.linear_colorspace_settings (ColorManagedInputColorspaceSettings) exists and has .name
+- TRUE: file_format accepts 'OPEN_EXR'
+- TRUE: color_mode accepts 'RGB' and 'RGBA'
+- TRUE: ColorManagedViewSettings has view_transform, look, exposure, gamma, use_curve_mapping, use_white_balance, white_balance_temperature, white_balance_tint
+- TRUE: view_settings.exposure is in stops, range -32..32 (multiplies by 2^exposure before the view transform)
+- TRUE: AgX is the default view transform of a new scene (run in a factory-startup scene; view_transform/look are dynamic enums, so check the value, not enum_items)
+- TRUE: Display device identifier 'sRGB' still exists and is the default in 5.3 (run in a factory-startup scene; 5.x added Display P3, Rec.1886, Rec.2020, Rec.2100 PQ/HLG)
+- TRUE: The compositor Color Balance node (LGG / ASC-CDL / White Point) exists under this type name in 5.3

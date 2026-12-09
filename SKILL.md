@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.5.0, 2026-12-09)
+# Space CGI Artist (living skill, v0.6.0, 2026-12-09)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -25,7 +25,9 @@ Source: 10 breakout space Shorts (Nov-Dec 2026) taken apart frame by frame; our 
 - STUDIED: an on-screen counter makes a slow event move within 3 s.
 - STUDIED: something familiar (Earth, a person, the Sun) sets the scale; a dark opener needs ONE big glowing subject.
 - TESTED (own analytics): ground-POV spectacle ("what you'd see standing there") holds 45-48% of viewers;
-  concept/sound/"nothing happens" openers 17-29%.
+  concept/sound/"nothing happens" openers 17-29%. Caveat: since 2025-03-31 Shorts views count every replay (and TV
+  co-view estimates since Nov 2026), so engaged/views runs low on loop-heavy Shorts; compare like with like, or read
+  Studio's own "stayed to watch" (references/algo.md).
 - TESTED: a re-cut with the payoff + text at frame 0 got ~6x the views of the first cut.
 - TESTED (our 28 Shorts, retention curves): the 80k hit was not the best in swipe-stay rate (37.5% vs a 35-48%
   normal) but 60% watched to the last frame and many rewatched (average view 96%). Judge a Short by end retention and
@@ -33,6 +35,8 @@ Source: 10 breakout space Shorts (Nov-Dec 2026) taken apart frame by frame; our 
 - TESTED: the three worst formats: a lab experiment (6.6% stayed), a sound concept with nothing to see (18%), an
   event where nothing visibly happens for most of the Short (28.5%, steady slide after ~5 s). Show a visible change
   every 3-5 s.
+- STUDIED (values study): captions are often the brightest thing in the frame; set them at ~200-230 px from the top
+  of a 1920 frame with fill ~230, not 255, so the subject owns the brightest pixels.
 
 ## 2. Small human figures in landscapes
 - TESTED (2D test on a Mars frame): a 29 px figure reads only against the brightest haze band; in front of rocks
@@ -74,14 +78,18 @@ Source: 10 breakout space Shorts (Nov-Dec 2026) taken apart frame by frame; our 
 STUDIED (8 tutorials), not yet A/B tested on our scenes:
 - Adaptive sampling: noise threshold ~0.03, min samples 16-20, max ~256 as a ceiling (a fixed low cap makes the
   threshold do nothing). Reported ~60% faster at equal look.
-- OIDN denoise with albedo + normal passes; animated seed for animations.
+- OIDN denoise with albedo + normal passes. Seed: animated for a normal animation, but ONE fixed seed for plates that
+  are summed, cross-faded or keyframed (else the noise pulses). Plates that are summed, relit or scaled: both clamps 0.
 - Light paths split by type: diffuse 2, glossy 1, transmission 0 (2 for ice), volume 0, no caustics.
-- Fast GI approximation for distant terrain; light tree off with one sun.
+- Fast GI approximation for distant terrain. Light tree ON as soon as anything emits (glowing cards, lava, a city);
+  off only for sun + world (references/render-eng.md R11).
 - Simplify + camera/distance culling for scattered rocks.
-- Write a mist/depth pass so haze can be tuned in compositing without re-rendering.
+- Write a Mist pass as 32-bit EXR (not 16-bit PNG) so haze can be tuned in compositing without re-rendering.
 - Rock shading: Pointiness -> ColorRamp for dark crevices and light ridges; Gabor texture for wind ripples.
 - Shadow terminator geometry offset ~0.1 against faceting at very low sun.
-- 5.x API: scene.compositing_node_group (not scene.node_tree); Sky texture MULTIPLE_SCATTERING; Boolean FLOAT solver.
+- 5.x API: scene.compositing_node_group (not scene.node_tree; itself deprecated since 5.0, removal planned for 6.0,
+  still works in 5.3); Sky texture MULTIPLE_SCATTERING; Boolean FLOAT solver. 154 of 158 API claims in references/
+  were run in Blender 5.3 (results listed per file).
 
 ## 3a. Looking captured, not rendered (camera realism)
 STUDIED (3 lessons, one by a VFX compositing supervisor):
@@ -90,7 +98,9 @@ STUDIED (3 lessons, one by a VFX compositing supervisor):
 - A fake-looking render is often fixed by lower saturation + more contrast; real light is never one even colour.
 - Finish every frame like a camera: luma grain (strongest in mid-tones), vignette, slight chromatic aberration,
   bloom/streaks only for point-like lights, optional tiny barrel distortion. If the shot is meant as the human EYE
-  (e.g. eclipse adaptation), keep lens effects out and add only faint grain.
+  (e.g. eclipse adaptation), keep lens effects out and add only faint grain. Decide camera-POV or eye-POV per shot
+  BEFORE any film emulation. Sizes on a 1080x1920 Short (film width maps to the 1920 side): grain sigma ~0.9-1.6 px,
+  halation ring ~14-17.5 px, strength modest (references/grade.md R20-R21).
 - Camera rig: Focal Target empty (Damped Track, -Z) + Focal Point empty for DOF (Copy Location with offset) +
   Follow Path ABOVE Damped Track in the constraint stack; high curve resolution; animate Evaluation Time so the camera
   eases, lags and catches up instead of moving at constant speed.
@@ -99,22 +109,60 @@ STUDIED (3 lessons, one by a VFX compositing supervisor):
 STUDIED (7 studio breakdowns read frame by frame: The Martian, Interstellar, Gravity, Guardians 3, DNEG space reel,
 Dune analysis; luma measured on key frames):
 - One motivated key light, planned first; in space no fill except planetshine; fill takes the environment's colour.
-- Subject against the light, exposed for the sky so it falls to silhouette; scale cue (person, rover, ship) 2-5% of
-  frame height.
+- Subject against the light, exposed for the sky so it falls to silhouette; scale cue (person, rover, ship) >= 2.5%
+  of frame height on a Short (48 px of 1920); 1.5% reads only against the brightest band (section 2).
 - Black level by medium: with air the darkest 1% sits at 20-50/255 and shadows take the sky's colour (Mars grade:
   shadows ~RGB 60,25,14); in vacuum ~8-10. Only the hottest source clips and blooms; the rest stays under ~200
-  (needs 16-bit/EXR frames into the finish, not 8-bit PNG).
+  (needs 16-bit/EXR frames into the finish, not 8-bit PNG). Night with air: p1 ~8-18.
 - >= 3 depth planes fading into haze (none on airless bodies; use a mist pass).
-- Horizon 80-90% down for sky-object shots, ~30-35% for journey shots, never 50%. The giant object runs out of frame
-  or gets >= 60% empty space. Long lens (25-50 deg FOV) makes sky objects huge.
+- Horizon 80-90% down for sky-object shots in 16:9, ~30-35% for journey shots, never 50%. CORRECTED for 9:16 Shorts:
+  rows below ~0.65 sit under the title/buttons, so keep the subject and any figure inside y 0.15-0.65 of the height
+  and put the horizon at 0.55-0.70 (0.60-0.70 when the lower frame is a reflection). The giant object runs out of
+  frame or gets >= 60% empty space. Long lens (25-50 deg FOV) makes sky objects huge.
 - One hue family + one accent; warm key vs cool shadow; render neutral, then split-tone grade.
 - Camera moves a crew could make: slow push <= 3-5%, pan, drift; no swoops. Lens effects only on the brightest source.
+  A push is texture, not the change: 3% over 10 s moves the frame edge ~3 px/s, nobody notices it. The visible change
+  every 3-5 s must be an event, a cut or a counter.
 - Light wrap 3-10 px over silhouette edges (needs a matte pass).
 - Cheap on a laptop: render static layers once as stills, volumes/geysers on black at half resolution, composite and
   push in 2.5D. Hero simulations (destruction, fluids) are out of reach: fake with 2D elements.
 - TESTED (measured on our own finished Shorts 12-09): Mars shot crushed its shadows to 0 (p1 = 0) although Mars has
   dusty air; the red-giant beach (p1 = 51) and Betelgeuse (p1 = 25) already follow the rule. Lift black to 20-40 with
   the sky's tint on every world with air.
+
+## 3d. Tested on our own pipeline (2026-12-09 evening)
+TESTED (measured on our renders and tools, not only read):
+- 16-bit frames are not 16-bit if PIL opens them: a 16-bit RGB PNG comes back as 8-bit (241 levels measured), so the
+  Sun, white sand and a cloud edge bloom the same. Hand the compositor's float frame (values above 1.0 kept) straight
+  to the finish in memory; then a 10x brighter light blooms wider (43 / 102 / 134 px for 1 / 10 / 100x measured).
+- Camera shake is a ROTATION, set in degrees, and lives below 3 Hz. Products of 7-13 Hz sines alias at 24 fps: our
+  old jolt put 49 % of its power above 6 Hz (peak 10.7 Hz) = digital jitter. Band-limited noise with measured gyro
+  profiles fixed it (impact jolt peak 2.7 Hz, 7 % above 6 Hz; tripod 0.35 deg/s; standing handheld 88 % below
+  0.5 Hz). Pick by story: tripod for sky events, handheld-still when "someone is there", walk only for POV.
+  px per degree = focal/36 x frame long side x pi/180 (46.5 px/deg at 50 mm, 1920 px).
+- Sun glitter: Principled water roughness 0.03 is a mirror (path 0.73 deg wide at a 3.9 deg source); 0.40 matched
+  Cox-Munk for 3 m/s (1.5-1.8 deg measured vs 1.72 predicted: FWHM = 270 deg x sqrt(0.003 + 0.00192 U) x sin h).
+  Measure, don't guess: scripts/glitter_measure.py on the plate.
+- The reflection of a source at altitude h lands h below the horizon. From a camera z m high, water whose near edge is
+  D m away covers only atan(z / D) below the horizon: 1.55 m over 46 m = 1.9 deg, so a 3.9 deg source reflected onto
+  the SAND (measured: no glitter peak). Keep atan(z / D) > h + 1 deg (we used 3 m over 26 m = 6.6 deg).
+- Grazing water smears dark mountains into long vertical columns (reflections stretch along the view direction, not
+  across it): physics, not a bug; judge it with the sky comped in.
+- Fact-check the ending, not only the numbers: our first black-hole cut showed a 730-Sun flash 2 h after the tear;
+  the physics needs ~6 h, and frame 0 (a "glimpse of the end") inherited the error. When the clock is on screen,
+  every frame's brightness must fit its clock time: use a timelapse jump hidden in the white-out, not a fast pop.
+- Encode colour: RGB->YUV through PyAV/swscale defaults to the BT.601 matrix and leaves the stream untagged, while
+  players and YouTube decode untagged HD as BT.709 (greens and blues shift; grey does not). Measured (255,140,0):
+  Y/Cb/Cr 152/49/188 before, 149/55/184 after converting with dst_colorspace ITU709 and writing x264
+  colorprim/transfer/colormatrix=bt709. Re-encoding an old master: scale=in_color_matrix=bt601:out_color_matrix=bt709
+  plus the three -color tags. Check ffprobe shows bt709 three times.
+- A climax glimpse at frame 0 measured with scripts/frame_critic.py and the separate `eyes` skill (phone view +
+  attention model): old cut - value range 22 L*, the eye lands on the caption, first visible change 6.5 s; with the
+  first second replaced by the climax (same caption, audio untouched) - range 42 L*, the eye lands on the subject,
+  first change 0.4 s. Measure frame 0 of every Short this way before upload.
+- scripts/frame_critic.py: values/colour rules as PASS/WARN/FAIL with a 3-panel sheet (frame | notan | contrast heat).
+  scripts/glitter_measure.py: sun-glitter width on a water plate vs Cox-Munk.
+
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
@@ -174,7 +222,9 @@ STUDIED (YouTube Help / Creator Insider / third-party data, 2025-2026):
   Shorts, pinned comment, community post). Related video, pinned comments, chapters, Test & Compare and clickable
   description links can require advanced features (ID or video verification).
 - Pay off the click within 5-10 s; title card <= 2 s; no logo intro; re-hook mid-video; outro < 25 s.
-- Test & Compare: up to 3 thumbnails, judged by watch-time share; desktop; up to 2 weeks; not for Premieres.
+- Test & Compare: up to 3 titles and/or thumbnails, judged by watch-time share; up to 2 weeks; Premieres qualify
+  after they end; editing during the test stops it; with no clear winner the first uploaded version stays
+  (references/thumb.md, references/algo.md).
 - Order a multi-segment video by rising stakes; never open with the weakest picture right after a big promise.
 
 ## 6. Facts
@@ -182,6 +232,23 @@ STUDIED (YouTube Help / Creator Insider / third-party data, 2025-2026):
   Example checks: "88 million years" for the Sun's vertical bob is too precise (use "roughly 60-90 million");
   "1 million satellites brighter than any star" fails (depends on design; winter midnight shows none).
 - Label: "Simulation, not real footage" / "CGI / artist's impression"; disclose synthetic narration.
+
+## 7. Deep notes (references/, studied 2026-12-09, every rule checked by a sceptic)
+Open the matching file before working on that subject. Each has rules with sources, recipes, exercises with pass
+checks, and its Blender 5.3 API claims run in Blender.
+- references/grade.md - AgX and other views measured in codes, contrast looks, CDL maths, halation and grain sizes.
+- references/volumes.md - haze (Koschmieder), mist pass, volume scattering settings, dust and smoke on a laptop.
+- references/water-ice.md - Cox-Munk glitter, Fresnel at grazing angles, the Ocean modifier, ice and frost.
+- references/planets-sky.md - sky colours and sizes from other worlds (Mars dusk blue, Saturn from Enceladus...).
+- references/parallax25d.md - plates, light groups, shadow catcher, exact relighting, 2.5D pushes.
+- references/render-eng.md - Cycles on a weak CPU: sampling, light tree, resumable sample subsets, BVH, tiles.
+- references/values-color.md - value range, three value masses, contrast concentration, saturation budget, safe box.
+- references/motion.md - camera shake as rotation below 3 Hz, gyro profiles, push speeds, motion blur.
+- references/tde-look.md - what a star torn by a black hole looks like: pass distance, arcs, timing, colour.
+- references/night-sky.md - limiting magnitudes, star colours and sizes, twinkle, airglow, the eye at night.
+- references/story-doc.md - narration structure, words per segment, the claim first, loop endings.
+- references/thumb.md - thumbnail text, faces/objects, contrast at small size, Test & Compare.
+- references/algo.md - how Shorts and long videos are counted and recommended (2025-26), what to judge by.
 
 ## Not in this skill
 Owner/channel private details, credentials, copyrighted transcripts or frames from others' videos.
