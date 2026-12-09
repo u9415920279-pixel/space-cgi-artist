@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.2.0, 2026-12-09)
+# Space CGI Artist (living skill, v0.3.0, 2026-12-09)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -76,6 +76,46 @@ STUDIED (8 tutorials), not yet A/B tested on our scenes:
 - Rock shading: Pointiness -> ColorRamp for dark crevices and light ridges; Gabor texture for wind ripples.
 - Shadow terminator geometry offset ~0.1 against faceting at very low sun.
 - 5.x API: scene.compositing_node_group (not scene.node_tree); Sky texture MULTIPLE_SCATTERING; Boolean FLOAT solver.
+
+## 3b. Modeling (Blender 5.x from Python)
+STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
+- Silhouette first, at real scale: a 1.8 m reference in front and side views before any detail.
+- Characters/astronauts: Skin-modifier skeleton (~20 vertices, per-vertex radii from the figure tables, branch
+  smoothing 0, symmetry X) + Subdivision 2; it can generate an armature for posing.
+- Rock masses: Remesh voxel ~0.15 m -> Displace 0.32 (midlevel 0.5, normal) -> apply -> sculpt -> second image
+  Displace on UVs. Strata: push vertices out with a sawtooth in height on steep faces only (layer ~0.6 m, ledge
+  ~0.12 m, dip ~5 deg).
+- Hard surface: low cage + Subdivision with creases picked by face angle; Bevel (offset ~0.016 m, 4 segments,
+  30 deg limit, harden normals) + Weighted Normal (face area, weight 50, keep sharp).
+- Topology: poles, triangles and n-gons only on flat areas; Shrinkwrap (vertex group) + Data Transfer of custom
+  normals blends greebles into a hull.
+- Railings, cages, trusses: Wireframe modifier (even thickness, replace original).
+- Buildings/kits: Geometry Nodes Resample Curve -> Mesh to Points -> Instance on Points (collection, pick instance)
+  -> Duplicate Elements for floors.
+- Practice curriculum (in order): astronaut readable at 30-120 px; person from behind; sea stack with strata;
+  topology drills; lunar lander; lighthouse; temple portico; rover; GN habitat + rock field; hero spacecraft.
+  Pass checks: silhouette match >= 0.85 at 120 px vs a reference, zero non-manifold edges, triangle budget,
+  render-time budget at 50% resolution.
+
+## 3c. Sound and music
+STUDIED (3 leading space videos measured with ebur128 + numpy; published mixing studies):
+- Master -14 LUFS integrated, true peak <= -1 dBTP; LRA 5-8 LU narrated (music-only stretches 10-12).
+  YouTube turns loud uploads down, never quiet ones up.
+- Music 12-16 dB under the voice (target 14; both narrated leaders measure ~14); rises to body level in holds.
+- Ducking 8-12 dB, attack 80-150 ms, release 0.6-1.0 s, driven by the narration envelope with gaps < 0.6 s merged.
+- Under the voice cut the music 4-6 dB at 2-5 kHz, roll off above 8 kHz, keep the bass. Music-only stretches stay
+  dark (pads low-passed at 1.5-3 kHz).
+- True silence is rare: one 2-3 s drop-out per 6-8 min at the biggest turn; elsewhere 1-1.5 s dips of 10-20 dB.
+- Arc: open ~12 dB under body level and reach it in 10-20 s; one long +10 dB crescendo over 2-3 min; drop 8-12 dB
+  at ~80% for the loneliest moment; rebuild into the finale.
+- Harmony: warm major/sus2 add9 for home; jump up a major third for wonder; relative minor for far, lonely places;
+  dread = no third, a 36-41 Hz drone with slow beating, sparse high pings. 40-60 bpm, no drums. One instrument
+  palette for the whole video; change mood by harmony and register.
+- Transitions: 2-4 s crossfades on the picture dissolves with the chord change there; risers only into the 2-3 biggest
+  reveals, with a 0.3-0.6 s cut to silence before the hit.
+- Synth recipes: warm pad (5 saws +-8 cents, low-pass 1.8 kHz, 5 s reverb); cold drone (E1 + beating fifth, stretched,
+  swept noise band, random pings, 8 s reverb); low riser (noise 200 Hz -> 4 kHz + saw up an octave, -30 -> -6 dB, cut
+  before the hit); sub impact (sine 55 -> 32 Hz, 2.5 s decay, peak -6 dBFS).
 
 ## 4. Narration with a local TTS (Kokoro-82M)
 - TESTED: flowing 9-13-word sentences sound better and are heard better than telegraphic lines.
