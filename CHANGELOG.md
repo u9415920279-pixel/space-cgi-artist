@@ -13,3 +13,5 @@
   scripts frame_critic.py and glitter_measure.py.
 - 0.6.1 (2026-12-10): calibration - frame-level eye metrics vs real stay on 14 own Shorts: no predictive link; topic and
   promise decide stay; frame metrics are a defect check, not a retention forecast.
+- 0.6.2 (2026-12-10): the same calibration on 28 own Shorts: confirmed; openings decide reach more than stay; a loudness
+  link from the small sample was a confound.
