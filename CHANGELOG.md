@@ -6,6 +6,8 @@
 - 0.3.1 (2026-12-09): tested rules from our own Shorts analytics (end retention + rewatch, worst formats).
 - 0.4.0 (2026-12-09): camera realism (captured-not-rendered checklist, eye vs camera, camera rig).
 - 0.5.0 (2026-12-09): cinematic shot checklist from 7 film VFX breakdowns; black-level rule checked on our own Shorts.
+- 0.6.1 (2026-12-10): calibration - frame-level eye metrics vs real stay on 14 own Shorts: no predictive link; topic and
+  promise decide stay; frame metrics are a defect check, not a retention forecast.
 - 0.6.0 (2026-12-09): 13 deep notes in references/ (study + sceptic check against primary sources; 154 of 158 Blender
   API claims run in Blender 5.3); section 3d tested on our own pipeline (float finish, shake as rotation, Cox-Munk
   glitter, reflection geometry, BT.709 encode tags, frame-0 measurement); corrections: 9:16 horizon/safe box, seeds

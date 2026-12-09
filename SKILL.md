@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.6.0, 2026-12-09)
+# Space CGI Artist (living skill, v0.6.1, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -160,6 +160,12 @@ TESTED (measured on our renders and tools, not only read):
   attention model): old cut - value range 22 L*, the eye lands on the caption, first visible change 6.5 s; with the
   first second replaced by the climax (same caption, audio untouched) - range 42 L*, the eye lands on the subject,
   first change 0.4 s. Measure frame 0 of every Short this way before upload.
+- TESTED (14 own Shorts, Spearman vs swipe-stay): frame-level eye metrics (first visible change, still stretches,
+  frame-0 value/colour critic, first fixation under the UI, an all-rules score) did NOT predict stay (rules score
+  rho -0.31, n.s.; first change pointed the wrong way). The one strong link, louder = worse, was a confound: the loud
+  ones were one week of concept explainers, and YouTube normalises loudness anyway. Topic and promise decide stay.
+  Use frame metrics as a defect check, not a retention forecast; the next test is per-second retention curves
+  against the motion/still timeline.
 - scripts/frame_critic.py: values/colour rules as PASS/WARN/FAIL with a 3-panel sheet (frame | notan | contrast heat).
   scripts/glitter_measure.py: sun-glitter width on a water plate vs Cox-Munk.
 
