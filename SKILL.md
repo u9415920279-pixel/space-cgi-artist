@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.4.0, 2026-12-09)
+# Space CGI Artist (living skill, v0.5.0, 2026-12-09)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -94,6 +94,27 @@ STUDIED (3 lessons, one by a VFX compositing supervisor):
 - Camera rig: Focal Target empty (Damped Track, -Z) + Focal Point empty for DOF (Copy Location with offset) +
   Follow Path ABOVE Damped Track in the constraint stack; high curve resolution; animate Evaluation Time so the camera
   eases, lags and catches up instead of moving at constant speed.
+
+## 3a+. Cinematic shot checklist (from film VFX breakdowns)
+STUDIED (7 studio breakdowns read frame by frame: The Martian, Interstellar, Gravity, Guardians 3, DNEG space reel,
+Dune analysis; luma measured on key frames):
+- One motivated key light, planned first; in space no fill except planetshine; fill takes the environment's colour.
+- Subject against the light, exposed for the sky so it falls to silhouette; scale cue (person, rover, ship) 2-5% of
+  frame height.
+- Black level by medium: with air the darkest 1% sits at 20-50/255 and shadows take the sky's colour (Mars grade:
+  shadows ~RGB 60,25,14); in vacuum ~8-10. Only the hottest source clips and blooms; the rest stays under ~200
+  (needs 16-bit/EXR frames into the finish, not 8-bit PNG).
+- >= 3 depth planes fading into haze (none on airless bodies; use a mist pass).
+- Horizon 80-90% down for sky-object shots, ~30-35% for journey shots, never 50%. The giant object runs out of frame
+  or gets >= 60% empty space. Long lens (25-50 deg FOV) makes sky objects huge.
+- One hue family + one accent; warm key vs cool shadow; render neutral, then split-tone grade.
+- Camera moves a crew could make: slow push <= 3-5%, pan, drift; no swoops. Lens effects only on the brightest source.
+- Light wrap 3-10 px over silhouette edges (needs a matte pass).
+- Cheap on a laptop: render static layers once as stills, volumes/geysers on black at half resolution, composite and
+  push in 2.5D. Hero simulations (destruction, fluids) are out of reach: fake with 2D elements.
+- TESTED (measured on our own finished Shorts 12-09): Mars shot crushed its shadows to 0 (p1 = 0) although Mars has
+  dusty air; the red-giant beach (p1 = 51) and Betelgeuse (p1 = 25) already follow the rule. Lift black to 20-40 with
+  the sky's tint on every world with air.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
