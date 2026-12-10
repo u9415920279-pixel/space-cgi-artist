@@ -19,3 +19,6 @@
   palette with close-hue stops, aerial-perspective islands, perspective cloud deck, limb darkening, seeing, lighting
   3D from a drawn sky object, wet sand, adaptation after the white-out.
 - 0.7.1 (2026-12-10): true-peak headroom for the final encode (ask -1.5 dBTP to land under -1).
+- 0.8.0 (2026-12-10): section 3f - architecture under the sky: camera across the beams (no balusters), check real
+  dimensions before fixing proportions, check the probe encode path first, subject/sky weighted eye adaptation with
+  measured totality sky colours, dark adaptation for long dark holds, sunlit sandstone colour; studied light pools.

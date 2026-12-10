@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.7.1, 2026-12-10)
+# Space CGI Artist (living skill, v0.8.0, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -205,6 +205,30 @@ TESTED (each fix looked at on a contact sheet before/after, at full size and at 
 - Text over a white-out: outline strength follows the brightness under the text.
 - The 3D probe got 10x faster (6 min -> 11-40 s at 540x960) by dropping the near mountains: cut what the eye does not
   need before buying samples.
+
+## 3f. Architecture under the sky (art pass on a temple-interior eclipse Short, 2026-12-10)
+TESTED (four camera probes and before/after composites, looked at on contact sheets; references studied, not reused):
+- Looking steeply up a colonnade ALONG its beams makes "balusters": column -> capital (reads as a ball) -> beam (reads
+  as a stem) -> the capital behind (a disc). Turn the camera so the beams CROSS the columns (diagonal or across the
+  hall); then capitals, beams and window grilles read as a building at once.
+- Check the real dimensions in a source before "fixing" proportions from photos: from below, a 5.4 m capital on a
+  3.3 m shaft (1.6x) looks 2x wider (perspective). The shape was wrong (bell flare too steep, no rim), not the size.
+- A probe that looks much darker than expected: check the encode path first. Our low-res probe path skipped the
+  sRGB step and showed linear values (~2x too dark) for a whole round of wrong "relighting" ideas.
+- Eye-model exposure with a big foreground: in daylight weight the adaptation to the subject (stone, w 0.65), in
+  near-darkness take it from the open sky. A dark foreground otherwise lifts a twilight sky to pale lilac.
+  Measured on real wide totality footage: zenith sRGB ~(0,6-10,30-44) navy; the orange horizon band fills only the
+  lowest 5-8 % of the sky and turns pink and wider just before the light returns; second contact takes ~4 s.
+- A long dark hold (6+ s) needs a change the eye believes: dark adaptation (sensitivity ~ (1 + t/60 s)^0.6) slowly
+  pulls the scene out of the dark, plus the returning horizon light before third contact.
+- Stone in sun: saturated orange-gold (linear base ~0.50,0.29,0.13 - 0.66,0.42,0.21), not beige; shaded faces stay
+  warm and mid-bright from bounce. A mild contrast curve (1.12 around mid grey) reads better than Reinhard alone;
+  1.25 crushes the night frames.
+STUDIED (Gleb Alexandrov lighting lesson): "a little light and a lot of darkness" - kill the even ambient, add pools
+  of near-parallel light (area light, small Spread), angle them so shadows fall towards the camera, make them hot so
+  their coloured bounce fills the rest; a noise texture on the light through the Reflection vector breaks it up.
+STUDIED (a 10M-view first-person eclipse video): viewers remember sensations in order - light fading ~17 min before,
+  a cold wind, razor-sharp shadows at ~90 %, "sunset in every direction", the corona, a planet beside it.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
