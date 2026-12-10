@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.9.9, 2026-12-10)
+# Space CGI Artist (living skill, v0.10.0, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -419,6 +419,19 @@ STUDIED (YouTube Help / Creator Insider / third-party data, 2025-2026):
   Example checks: "88 million years" for the Sun's vertical bob is too precise (use "roughly 60-90 million");
   "1 million satellites brighter than any star" fails (depends on design; winter midnight shows none).
 - Label: "Simulation, not real footage" / "CGI / artist's impression"; disclose synthetic narration.
+- TESTED (month prep of 30 videos, 2026-12-10): "the closest since..." / "the first..." claims fail most often against the
+  RECENT past, not the distant one. "Jupiter-Saturn 2080, the closest since 1623" was false: December 2020 was 6.1 arcmin
+  vs 5.9 in 2080 (astropy builtin ephemeris, minutes to check). Before any superlative, compute the last comparable event.
+  Same day: "first colour photos from another planet" (Venera 13, 1982) was false (Viking on Mars, 1976) -> name the place
+  exactly ("of the surface of Venus").
+- TESTED: popular "last words" or quotes are often paraphrases (Opportunity's "my battery is low and it's getting dark" is a
+  journalist's summary of telemetry). Never voice them as quotes; if the topic is famous for it, say so in the description.
+- TESTED: the same hit sequel two days running (two "Your Beach..." Shorts) breaks variety; plan fallback topics with the
+  neighbouring days in view, and put franchise words in the plan header (Titan + shore = "Attack on Titan" results;
+  write "Saturn's moon Titan").
+- STUDIED-free check: a "real" system usually breaks the movie cliche - Kepler-16's second sun gives 1.6 % of the visible
+  light (a red spark, not twin suns); Proxima b is probably locked (no sunrise at all). Compute brightness ratios before
+  drawing two equal suns or a sunset on a locked planet.
 
 ## 7. Deep notes (references/, studied 2026-12-09, every rule checked by a sceptic)
 Open the matching file before working on that subject. Each has rules with sources, recipes, exercises with pass
