@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.9.4, 2026-12-10)
+# Space CGI Artist (living skill, v0.9.5, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -288,6 +288,8 @@ TESTED (numpy heightfield, 3 look-and-fix rounds against low-Sun orbital imagery
     population blurred ~1 m (gardening) + a few fresh craters + 0.5 m rolling + 4 cm fine relief fixed it.
   - Lambert vs a sheen layer (spec 0.6, rough 0.6) barely differ at this phase; boulders must be angular blocks,
     few (~150), capped at ~0.05 x distance, clustered at fresh craters (500 smooth icospheres = a pillow field).
+  - Angular rocks = bmesh convex hull of 20-34 jittered ellipsoid points (flattening >= 0.45, flat shading) + a
+    2 cm bevel WITH clamp_overlap=True: without it, short hull edges shoot thin black needles across the frame.
 
 ## 3i. Sunrise without air: corona + zodiacal light, eye glare, the horizon as an occulter (2026-12-10)
 STUDIED (LADEE star-tracker sunrise 2014; Apollo 17 sunrise sketches; F-corona review arXiv 2202.11533):
