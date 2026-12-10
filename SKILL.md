@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.10.1, 2026-12-10)
+# Space CGI Artist (living skill, v0.10.2, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -405,6 +405,12 @@ STUDIED (3 leading space videos measured with ebur128 + numpy; published mixing 
   Experiments: keep the blend's timbre but take the prosody half from one voice; push the prosody half away from the
   mean voice (gain 1.2-2.0); pin one style row so short chunks keep the long-line melody.
   Accept only if melody range >= 14.5 st, accents >= 3/s and a speech recogniser still hears every word.
+- TESTED (12-10, 9 variants, same 67-word text, WER 0 for all): taking the prosody half from am_fenrir lifts the
+  melody of our 3-voice blend from 13.0 to 15.6 st (pro benchmark 15.7). Prosody gain does not help: x1.4-1.8 on the
+  blend kept 12.5-12.8 st, and on fenrir x1.3 -> x1.5 lowered accents 2.68 -> 2.51/s. Pinning a style row changed
+  nothing (13.1-13.2 st). Range and accents trade off between voices (lewis 3.58/s at 10.3 st, fenrir 2.8/s at
+  14.6 st), so no single style vector reaches both targets. Use fenrir prosody x1.3 and carry accents in the TEXT
+  (break before the key word).
 - Benchmark (pro long-form narrator, measured): 2.7 words/s, 2.6 pauses per 10 words, p90 pause 2.4 s,
   melody range 15.7 st, 3.5 accents/s.
 
