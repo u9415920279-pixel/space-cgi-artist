@@ -18,3 +18,4 @@
 - 0.7.0 (2026-12-10): section 3e - one shared sky world for all shots (equirect float env in comp units), twilight
   palette with close-hue stops, aerial-perspective islands, perspective cloud deck, limb darkening, seeing, lighting
   3D from a drawn sky object, wet sand, adaptation after the white-out.
+- 0.7.1 (2026-12-10): true-peak headroom for the final encode (ask -1.5 dBTP to land under -1).

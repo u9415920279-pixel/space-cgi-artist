@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.7.0, 2026-12-10)
+# Space CGI Artist (living skill, v0.7.1, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -229,6 +229,8 @@ STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
 ## 3c. Sound and music
 STUDIED (3 leading space videos measured with ebur128 + numpy; published mixing studies):
 - Master -14 LUFS integrated, true peak <= -1 dBTP; LRA 5-8 LU narrated (music-only stretches 10-12).
+  TESTED (black-hole Short, 12-10): asking loudnorm for TP -1.0 landed at -0.86 dBTP after the AAC encode; ask for
+  -1.5 to land under -1 (measured -1.35, still -14.3 LUFS). Always re-measure the encoded file, not the WAV.
   YouTube turns loud uploads down, never quiet ones up.
 - Music 12-16 dB under the voice (target 14; both narrated leaders measure ~14); rises to body level in holds.
 - Ducking 8-12 dB, attack 80-150 ms, release 0.6-1.0 s, driven by the narration envelope with gaps < 0.6 s merged.
