@@ -89,7 +89,7 @@ STUDIED (8 tutorials), not yet A/B tested on our scenes:
 - Shadow terminator geometry offset ~0.1 against faceting at very low sun.
 - TESTED (equirect probe + a marker at +X+Y, 12-10): Sky texture sun_rotation is the angle from +Y clockwise toward
   +X (seen from above), i.e. a compass azimuth when +Y = north. With +Y = view azimuth A: sun_rotation = (az_sun - A) mod 360.
-- TESTED (12-10, found 62 MB of stray EXRs in C:\plates and C:\probes): with `blender -b --factory-startup` and no
+- TESTED (12-10, found 62 MB of stray EXRs in new folders at the drive root): with `blender -b --factory-startup` and no
   .blend, a RELATIVE render path ("plates/x.exr") and "//" both resolve against the drive root, not the shell's cwd,
   while Python's np.save in the same script uses cwd: outputs split across two folders and the root fills up. Always
   pass an absolute output path (Git Bash: `$(pwd -W)/plates/x.png`).
