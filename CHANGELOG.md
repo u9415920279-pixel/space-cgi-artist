@@ -26,3 +26,6 @@
   sky state, the long-lens sky band, sideways camera offset for piers, clear-night extinction coefficients, wet sand
   vs water roughness and tide-relative pools, an inward-softened exposure map for bright discs (and what failed),
   half-pixel limb shading, compute-before-fixing dark slivers, glare from the foreground only, procedural Moon rules.
+- 0.9.1 (2026-12-10): section 3h - airless cratered ground at a grazing Sun: GN crater recipe from a tutorial, a
+  competitor's physics mistakes, checked crater transition diameters, a tested numpy crater plain (power-law sizes,
+  wear, rolling plains, round fresh rims), horizon-scan shadows with physical bounce fill, shadow fraction vs Sun height.

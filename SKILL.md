@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.9.0, 2026-12-10)
+# Space CGI Artist (living skill, v0.9.1, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -257,6 +257,25 @@ TESTED (four rounds of 540x960 probes and comps, each looked at on a contact she
   through the same glare turned into cotton balls.
 - A procedural Moon reads at 40-120 px if the maria sit at their real selenographic positions, are UNITED (max, not
   multiplied) with ragged noise edges, and Tycho's rays are soft and short; round separate blobs read as a toy.
+
+## 3h. Airless cratered ground at a grazing Sun (study + numpy exercise for a Mercury Short, 2026-12-10)
+STUDIED (a 2-min Geometry Nodes moon-surface tutorial read from captions and frames; a 52k-view competitor Short):
+- GN crater: Voronoi distance -> Subtract 0.1 -> Map Range 0-0.2 -> Float Curve (bowl rising to a small rim peak, the
+  plain ~0.93) -> Vector Multiply (0,0,s) -> Set Position; noise mixed in (Linear Light, low) for ragged rims; 2 more
+  smaller/weaker Voronoi layers; Store Attribute(position) to reuse the same field in the shader (Color Ramp, 2 bumps).
+- The competitor's mistakes to avoid: ground glowing BEFORE sunrise (no air = no skylight), camera lens flares and
+  rainbow rings on an "eye" view, a tiny Sun, overexposed white ground after sunrise, 8 s of text on black at the start.
+- Checked numbers: simple-to-complex crater transition ~8-12 km on Mercury (MESSENGER altimetry ~8 km; another study
+  11.7 +- 1.2 km), ~16 km on the Moon (scales inversely with gravity).
+TESTED (numpy heightfield, 3 look-and-fix rounds against low-Sun orbital imagery in memory):
+- Diameters from a Pareto with alpha 2 (N(>D) ~ D^-2), biggest first, simple profile (bowl ~0.2 D, rim ~0.04 D,
+  ejecta ~r^-3), random wear (shallower, softer, raggeder): reads as a real crater plain.
+- Round 1 failures: fine fbm (beta 2.2) = "orange peel"; angular rim noise 6-9 % = polygons. Fixes: rolling plains
+  from fbm beta ~3.2 (metres) + very weak fine regolith; rim raggedness 1 % for fresh craters, up to 6 % only when worn.
+- Shadows: horizon scan along the Sun azimuth (cumulative max minus px*tan(alt)); fill = ~3 % of the mean lit radiance
+  times the lit fraction (bounce from sunlit ground), not black and not a constant.
+- At Sun 1 deg ~80 % of a cratered plain is in shadow, at 3 deg ~50 %, at 8 deg ~20 %: at sunrise only rims and crests
+  light up first; that IS the shot.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
