@@ -45,3 +45,4 @@
 - 0.11.0 (2026-12-10): new section 3j from the Io look-dev: crescent vs hole in the stars, split ground/sky adaptation, the 40 m squeeze, radial boundaries, matte basalt, horizon-hidden Sun, plume top, phrase check without the API, comp bbox speed-ups.
 - 0.12.0 (2026-12-10): section 3k (Saturn's rings from inside the clouds: unlit-face negative, faint rings by day, day scans, B-core star Sun, shadow edge running from behind, milky 100 km, silver lining, measured dome light, causal eye adaptation) and 3l (two-job limit, JPEG frames, the black hole's second image, clock/caption layout).
 - 0.12.1 (2026-12-10): corrected 3k: the ring-edge switch takes ~65 s, not 15 s (average over the solar disc); disc averaging also cures timelapse strobing.
+- 0.12.2 (2026-12-10): section 6: ancient skies come from JPL Horizons (BC dates, barycenters), not astropy's plan94; query the Moon too.

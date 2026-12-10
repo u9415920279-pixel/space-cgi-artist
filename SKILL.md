@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.12.1, 2026-12-10)
+# Space CGI Artist (living skill, v0.12.2, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -532,6 +532,12 @@ STUDIED (YouTube Help / Creator Insider / third-party data, 2025-2026):
   vs 5.9 in 2080 (astropy builtin ephemeris, minutes to check). Before any superlative, compute the last comparable event.
   Same day: "first colour photos from another planet" (Venera 13, 1982) was false (Viking on Mars, 1976) -> name the place
   exactly ("of the surface of Venus").
+- TESTED (Bethlehem, 12-10): astropy's builtin ephemeris (plan94) is only specified 1000-3000 AD; for an ancient sky it
+  gave 7' at dusk for the 2 BC Venus-Jupiter conjunction, the truth (DE441) was 80" at dusk and 35" at closest. Use the
+  public JPL Horizons API (no install): dates as 'BC 2-Jun-17 18:00' (negative years are refused), CENTER 'coord@399'
+  with SITE_COORD 'lon,lat,km', QUANTITIES '2,4,9,10,13'. Planet bodies like 599 have no ephemeris before 1600: ask for
+  the system barycenter ('5'), off by < 1". It also gives the Moon: that evening was a FULL Moon rising behind the
+  viewer, which changes the whole look (moonlit hills, few stars). Query everything in the sky, not only the subject.
 - TESTED: popular "last words" or quotes are often paraphrases (Opportunity's "my battery is low and it's getting dark" is a
   journalist's summary of telemetry). Never voice them as quotes; if the topic is famous for it, say so in the description.
 - TESTED: the same hit sequel two days running (two "Your Beach..." Shorts) breaks variety; plan fallback topics with the
