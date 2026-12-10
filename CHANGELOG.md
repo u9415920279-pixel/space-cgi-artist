@@ -37,3 +37,4 @@
 - 0.9.6 (2026-12-10): 3i tested in a comp - adaptation without black ground, veil levels, darken-only local adaptation, coronal rays.
 - 0.9.7 (2026-12-10): Sky texture sun_rotation convention measured.
 - 0.9.8 (2026-12-10): headless Blender relative output paths resolve to the drive root; pass absolute paths.
+- 0.9.9 (2026-12-10): Mercury animation lessons: glare shape for an airless sky, bead glare on the ground, rising stars in multi-day timelapses, corona lookup speed-up, plate spacing, light-front wording.

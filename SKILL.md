@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.9.8, 2026-12-10)
+# Space CGI Artist (living skill, v0.9.9, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -333,6 +333,21 @@ TESTED (numpy prototype in radiance units of the solar disc, B_sun ~ 1.6e9 cd/m2
     lifted the dark sky to grey, a hard max left a ring.
   - A smooth corona reads as "the Sun is about to rise"; ~26 random angular cosines (k 18-140) as fine radial rays
     made it read as a corona.
+- TESTED (Mercury animation, 1080x1920, 12-10 afternoon):
+  - Glare SHAPE matters as much as level: even 0.05 % of Stiles-Holladay with the physical theta^-2 falloff greyed the
+    whole airless sky above a half-risen Sun (25 cd/m2 at the frame top vs 0.2 from the corona); theta^-3 at 0.025 %
+    keeps a halo round the Sun and a black sky above it.
+  - A bead's glare spilling 1 deg onto the dark hills below the rim reads as a lamp ON the slope, not a Sun behind
+    it: for bead frames weight the picture veil on the ground to ~10 % (back to 100 % as the disc clears).
+  - A multi-day timelapse must move the stars: they rise at the sidereal spin rate (Mercury 6.14 deg/day = 150 deg in
+    our 24-day Short); pixel-fixed stars are wrong. Draw each as a streak one frame's motion long, flux conserved.
+  - Speed: a fixed camera with the Sun moving only along one line makes the corona a lookup - compute it once on a
+    grid of offsets from the Sun and sample it per frame (8.5 s -> ~0.4 s); disc and chromosphere only in a box round
+    the Sun; the local-adaptation blur at 1/4 size (3 s -> 0.2 s). Check every refactor pixel-identical first.
+  - Cross-fade Sun plates by altitude only between close neighbours (every 0.05 deg near the rim, ~7 % steps in
+    the climb): with sparse plates the ground lit at the half-Sun level leaked into the bead frames.
+  - Story words vs light: as the Sun climbs, shadows SHORTEN and retreat from the viewer; what races toward you is
+    the light front off the rim ("sunlight sweeps toward you", not "shadows race toward you").
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
