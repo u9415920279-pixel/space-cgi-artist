@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.6.2, 2026-12-10)
+# Space CGI Artist (living skill, v0.7.0, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -172,6 +172,39 @@ TESTED (measured on our renders and tools, not only read):
 - scripts/frame_critic.py: values/colour rules as PASS/WARN/FAIL with a 3-panel sheet (frame | notan | contrast heat).
   scripts/glitter_measure.py: sun-glitter width on a water plate vs Cox-Munk.
 
+
+## 3e. One world for every shot (art pass on a two-shot sky Short, 2026-12-10)
+TESTED (each fix looked at on a contact sheet before/after, at full size and at phone size):
+- Build the sky ONCE as a function (altitude, azimuth from the light) and feed it to every shot: the telephoto comp,
+  the wide comp and the 3D render's world. A separate Blender sky per shot never matched the comp at the cut.
+  Hand it to Blender as an equirect FLOAT image in the comp's own units (world strength 1, plates in comp units, so no
+  per-shot gain). Blender's equirect: u 0.25 = the camera axis (+Y), u grows towards +X, v = 0.5 + elevation/180,
+  pixel rows bottom-up (measured with a test image, not assumed).
+- Twilight sky palette: 8-9 stops by altitude whose neighbours sit close in hue (gold band -> orange -> rose -> lilac
+  -> blue). Jumping straight from orange to blue goes through a grey "muddy mauve". Away from the light, cooler and
+  darker (weight exp(-(daz/55 deg)^2)).
+- Distant land as silhouettes with aerial perspective: transmission exp(-d/V), V ~40 km for a clean polar sea, haze
+  densest at the sea surface, Earth-curvature drop (R_eff = 7/6 R). Three distances (10, 25, 45-70 km) give three
+  value steps for free. Near black mountains in a wide shot read as cut-out pyramids, and their reflections in calm
+  water turn into black striped boxes: remove them or push them into the haze.
+- A thin cloud deck projected on a plane 7 km up (perspective shrinks it to the horizon), streaky, fading out below
+  2-6 deg altitude, lit warm near the light and pink far from it, slightly BRIGHTER than the sky behind. Too dim =
+  grey dirty smudges.
+- A self-luminous subject drawn flat looks like a sticker: limb darkening (I = 1 - 0.6 (1 - mu), mu from the local
+  thickness), a 10% cooler edge, a soft aureole of several gaussians instead of one tight white ring. The brightest
+  pixels belong to the hero light; a gas gain that pushes it to lemon-yellow white loses the colour.
+- Atmospheric seeing on a telephoto: per-row horizontal shift, a new pattern each frame, rms ~0.002 deg. Twice that
+  tears notches into the disc edge.
+- Lighting a 3D foreground by a drawn sky object: a key sun lamp from the object's centroid (angle = its size, energy
+  in comp units, invisible to glossy) plus a glossy-only emissive billboard at the drawn radiance, so the water and
+  wet sand reflect exactly the arc you drew.
+- Wet sand: a flat film (no bump, roughness ~0.03) with ragged edges reads as wet; a bump on it reads as a road and a
+  dark core as a crack. A rivulet curving into the sun glitter is a free leading line.
+- Eye adaptation after a white-out starts WITH the white-out, never before it: starting it 0.6 s early darkened the
+  scene just before the flash and killed the build-up.
+- Text over a white-out: outline strength follows the brightness under the text.
+- The 3D probe got 10x faster (6 min -> 11-40 s at 540x960) by dropping the near mountains: cut what the eye does not
+  need before buying samples.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):

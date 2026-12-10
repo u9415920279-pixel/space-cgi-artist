@@ -15,3 +15,6 @@
   promise decide stay; frame metrics are a defect check, not a retention forecast.
 - 0.6.2 (2026-12-10): the same calibration on 28 own Shorts: confirmed; openings decide reach more than stay; a loudness
   link from the small sample was a confound.
+- 0.7.0 (2026-12-10): section 3e - one shared sky world for all shots (equirect float env in comp units), twilight
+  palette with close-hue stops, aerial-perspective islands, perspective cloud deck, limb darkening, seeing, lighting
+  3D from a drawn sky object, wet sand, adaptation after the white-out.
