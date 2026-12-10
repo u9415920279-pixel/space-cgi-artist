@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.8.0, 2026-12-10)
+# Space CGI Artist (living skill, v0.9.0, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -229,6 +229,34 @@ STUDIED (Gleb Alexandrov lighting lesson): "a little light and a lot of darkness
   their coloured bounce fills the rest; a noise texture on the light through the Reflection vector breaks it up.
 STUDIED (a 10M-view first-person eclipse video): viewers remember sensations in order - light fading ~17 min before,
   a cold wind, razor-sharp shadows at ~90 %, "sunset in every direction", the corona, a planet beside it.
+
+## 3g. A giant object low in the sky over a landscape (look-dev of a rogue-planet pier Short, 2026-12-10)
+TESTED (four rounds of 540x960 probes and comps, each looked at on a contact sheet; numbers measured, not guessed):
+- Cycles units, measured in Blender 5.3: a Sun lamp of strength 1 lights a white diffuse plane to 1/pi; a world of
+  radiance 1 lights it to 1.0. So if the comp's sky is in cd/m2, a key plate (sun strength 1) x illuminance in lux is
+  cd/m2, and a dome plate rendered with that same sky as the world (strength 1) needs no scale at all.
+- Render one dome plate PER SKY STATE: one dome reused for darker nights made the sea brighter than the sky.
+- 135 mm in 9:16 sees only ~15 deg of height; with the horizon at 0.62 the whole sky in frame lies within ~10 deg of
+  the horizon. A zenith-to-horizon gradient designed for 0-90 deg never shows: design the sky for the frame's band.
+- Long lens beside a pier/jetty/road: offset the camera sideways until the near end leaves the frame far out
+  (enters at y = dx / tan(yaw + half FOV)); with 11 m at 135 mm the pier entered at ~106 m and read as a thin
+  diagonal to its end, instead of a wall of piles over half the frame.
+- Extinction for a clear sea-level night: k = 0.10 / 0.15 / 0.25 mag per airmass (R / V / B). At 2 deg (airmass ~20)
+  red/blue ~15x = peach-gold. k_B = 0.38 gave ~100x, a cartoon orange.
+- Wet sand vs water: Principled roughness 0.28 on flats reads as water, 0.50 as wet sand. Make pools a separate mirror
+  mask (noise + a channel), placed relative to the WATER level of that shot, not to absolute height.
+- A bright disc (planet, Moon) needs local adaptation to show its bands, but a separate exposure for the disc draws
+  a dark ring at the edge. What worked: an exposure MAP (global level in the sky, the disc level on the disc) softened
+  only INWARD and applied to everything in that area, the foreground silhouettes in front of the disc included.
+  What failed: using the sky without the foreground as a floor (it erased the pier in front of the disc).
+- Shade the anti-aliased edge pixels of a limb-darkened disc half a pixel inside the rim; at the rim itself the
+  brightness is 0 and every edge pixel goes dark (a ring).
+- Before "fixing" a dark edge, compute it: a phase angle of 8 deg leaves a night sliver R(1 - cos 8) = 2 px on a
+  410 px disc, which is real (a Moon one day from full).
+- Eye glare (a tight core + a wide faint skirt) only from foreground plates (lamps, glitter on water); stars put
+  through the same glare turned into cotton balls.
+- A procedural Moon reads at 40-120 px if the maria sit at their real selenographic positions, are UNITED (max, not
+  multiplied) with ragged noise edges, and Tycho's rays are soft and short; round separate blobs read as a toy.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):

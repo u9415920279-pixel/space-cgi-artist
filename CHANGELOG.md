@@ -22,3 +22,7 @@
 - 0.8.0 (2026-12-10): section 3f - architecture under the sky: camera across the beams (no balusters), check real
   dimensions before fixing proportions, check the probe encode path first, subject/sky weighted eye adaptation with
   measured totality sky colours, dark adaptation for long dark holds, sunlit sandstone colour; studied light pools.
+- 0.9.0 (2026-12-10): section 3g - a giant object low over a landscape: measured Cycles sun/world units, one dome per
+  sky state, the long-lens sky band, sideways camera offset for piers, clear-night extinction coefficients, wet sand
+  vs water roughness and tide-relative pools, an inward-softened exposure map for bright discs (and what failed),
+  half-pixel limb shading, compute-before-fixing dark slivers, glare from the foreground only, procedural Moon rules.
