@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.9.7, 2026-12-10)
+# Space CGI Artist (living skill, v0.9.8, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -89,6 +89,10 @@ STUDIED (8 tutorials), not yet A/B tested on our scenes:
 - Shadow terminator geometry offset ~0.1 against faceting at very low sun.
 - TESTED (equirect probe + a marker at +X+Y, 12-10): Sky texture sun_rotation is the angle from +Y clockwise toward
   +X (seen from above), i.e. a compass azimuth when +Y = north. With +Y = view azimuth A: sun_rotation = (az_sun - A) mod 360.
+- TESTED (12-10, found 62 MB of stray EXRs in C:\plates and C:\probes): with `blender -b --factory-startup` and no
+  .blend, a RELATIVE render path ("plates/x.exr") and "//" both resolve against the drive root, not the shell's cwd,
+  while Python's np.save in the same script uses cwd: outputs split across two folders and the root fills up. Always
+  pass an absolute output path (Git Bash: `$(pwd -W)/plates/x.png`).
 - 5.x API: scene.compositing_node_group (not scene.node_tree; itself deprecated since 5.0, removal planned for 6.0,
   still works in 5.3); Sky texture MULTIPLE_SCATTERING; Boolean FLOAT solver. 154 of 158 API claims in references/
   were run in Blender 5.3 (results listed per file).
