@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.12.0, 2026-12-10)
+# Space CGI Artist (living skill, v0.12.1, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -413,8 +413,11 @@ TESTED (numpy renders + calculation):
   stars, a glowing arch. Build the drama around the shadow, not around noon.
 - Find the day before the look: scan latitude x solar declination for the sequence of rings in front of the Sun.
   At 40 S, declination 24: the Sun rises behind the B ring (65 min of dark day), rides the Cassini Division for
-  108 min around noon (T 0.5-1.0), and goes back behind B 65 min before sunset. At the B edge T jumps 0.006 -> 0.78
-  in 15 s of Saturn time.
+  108 min around noon (T 0.5-1.0), and goes back behind B 65 min before sunset.
+- Average sunlight over the Sun's DISC, not its centre: at the B edge a point sample jumped 0.006 -> 0.78 in 15 s,
+  but the 0.056 deg disc covers ~190 km of ring (80,000 km away, stretched by 1/sin 24 deg) and the line to the Sun
+  crosses the edge at ~154 km/min, so the true switch takes ~65 s. The same averaging (plus smoothing only the
+  invented sub-150 km noise of the tau model) stopped a 17 %-per-frame strobe in a 4.7 min/s timelapse.
 - Through the B core (tau 4.5, slant x2.5) the Sun is ~1.6e-5 of itself: magnitude ~ -10, a brilliant star in the
   dark ring band. Through the thinner parts of B it is a dim sun (T 0.005-0.008). "Almost no light" is true;
   "no light" is not.
