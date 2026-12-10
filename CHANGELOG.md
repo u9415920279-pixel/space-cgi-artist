@@ -39,3 +39,4 @@
 - 0.9.8 (2026-12-10): headless Blender relative output paths resolve to the drive root; pass absolute paths.
 - 0.9.9 (2026-12-10): Mercury animation lessons: glare shape for an airless sky, bead glare on the ground, rising stars in multi-day timelapses, corona lookup speed-up, plate spacing, light-front wording.
 - 0.10.0 (2026-12-10): Facts from a 30-video month prep: superlatives fail against the recent past (2080 vs 2020 conjunction), paraphrased "last words", sequel spacing, real systems break cliches (Kepler-16 B = 1.6 % light).
+- 0.10.1 (2026-12-10): a glimpse of a stall is a still; glimpse the motion into the stop.

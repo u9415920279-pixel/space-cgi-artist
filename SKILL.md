@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.10.0, 2026-12-10)
+# Space CGI Artist (living skill, v0.10.1, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -32,6 +32,11 @@ Source: 10 breakout space Shorts (Nov-Dec 2026) taken apart frame by frame; our 
 - TESTED (our 28 Shorts, retention curves): the 80k hit was not the best in swipe-stay rate (37.5% vs a 35-48%
   normal) but 60% watched to the last frame and many rewatched (average view 96%). Judge a Short by end retention and
   rewatches, not only by the swipe rate. Loop-friendly endings (last image leads back into frame 0) get 115-155%.
+- TESTED (Mercury Short, eyes on the final 2026-12-10): a frame-0 "glimpse of the climax" fails when the climax IS a
+  stop. The glimpse of the Sun stalled at its peak held 4.3 s with nothing moving (first change 4.7 s). Fix without new
+  plates: glimpse the span that runs INTO the stop (bead breaks the horizon -> disc swells for 1.8 s -> eases to the
+  stall over 2.8 s). Motion from frame 0, the counter ticks, and the frame still says "it stops". For any slow or
+  stalling event, choose glimpse keys where the subject moves >= half its own size in the first 2 s.
 - TESTED: the three worst formats: a lab experiment (6.6% stayed), a sound concept with nothing to see (18%), an
   event where nothing visibly happens for most of the Short (28.5%, steady slide after ~5 s). Show a visible change
   every 3-5 s.
