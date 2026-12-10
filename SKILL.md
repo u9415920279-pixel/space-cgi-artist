@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.10.3, 2026-12-10)
+# Space CGI Artist (living skill, v0.11.0, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -369,6 +369,38 @@ TESTED (numpy prototype in radiance units of the solar disc, B_sun ~ 1.6e9 cd/m2
     1/5 of the frame away from the head.
   - Flash comp: put the scattered glow only where the light pass has alpha 0 (the sky). A veil over everything
     erased the witness, who should go to silhouette.
+
+## 3j. A giant world eclipsing the Sun over a lava plain (look-dev of an Io Short, 11 probes, 2026-12-10)
+- TESTED: a giant body near the Sun, seen from a moon at a finite distance, is a hair-thin crescent; its night side
+  is NOT visible against the glare. It becomes the subject only once the Sun is gone and the eye dark-adapts: then it
+  is a black hole in the stars. That needs stars down to mag ~7.5 (~0.7 per square degree) and a faint Milky Way
+  (~21 mag/arcsec2 = 4e-4 cd/m2); with stars to mag 6.8 alone the 20 deg hole did not read.
+- TESTED: adapt the ground and the sky separately once the Sun is hidden (the eye looks up and adapts to the sky).
+  Ground target = max(geomean, 3 % of the p99.5 crack luminance, 0.8 x mean): the geomean of a dark plain blew the
+  lava into a white band at the horizon, and the geomean of half dark flow / half sulphur turned the sulphur to snow.
+  Sky target = the sky's geomean with a floor of 0.02 cd/m2 and 1.5 % of its p99.9 (a lit haze ring or plume holds
+  it up), dark adaptation tau ~6 min of story time: the stars come out gradually, as they would. Blend the two
+  exposures per pixel with the plate alpha.
+- TESTED: from an eye 1.7 m up, everything past ~40 m squeezes into the 2 deg under the horizon. A ground feature
+  that should read (a lava flow) must start 4-8 m away; at 35 m+ it was invisible.
+- TESTED: a boundary that runs through the viewer projects as a VERTICAL line on screen and splits the frame in two.
+  Use a band that meanders toward the subject (a lava river leading under the eclipse point: a leading line).
+  Domain-warp the band coordinate (|y - yc(x)| / w + fbm); adding fbm to a 0/1 field and thresholding left perfectly
+  straight edges, because the noise never crossed the threshold gap.
+- TESTED: grazing specular on dark rough basalt read as water against the light; Specular 0 on the flows. Even a
+  6 cm step between flow and plain drew a dark rim line at a 3.5 deg Sun: no step at all.
+- TESTED: hide the Sun behind the moon's own horizon (light x clip((alt + r_sun) / 2 r_sun)); without it the ground
+  was sunlit before sunrise. A volcanic plume 450 km away: the horizon drop d^2 / 2R = 56 km hides its stem, only the
+  dome shows ~5 deg up, and its top is sunlit before YOUR sunrise (it stands ~13 deg closer to the subsolar point): a
+  glowing dome in the pre-dawn dark. Keep its radial rays faint (+-18 %): +-40 % read as a barcode / jellyfish.
+- TESTED (speed): HD plates 1080x1920 at 64 spp, a 1500x700 terrain grid + 180 rocks: ~3 min per sun plate on the
+  Pentium (-t 3); the emission-only lava pass ~2x that.
+- STUDIED (phrase check, public YouTube search read in the in-app browser when the paid search API is out of
+  credits): "Jupiter swallows / swallowed" is the cartoon planet-balls genre (1 M-view "what if Jupiter swallowed
+  Earth"); a precise verb ("eclipses") keeps the title out of that audience and is what people search.
+- TESTED (comp speed, Tunguska): compute expensive elements (trails, glows, dust) only inside a bounding box of where
+  they can be; 4 stills dropped from minutes to 15 s. A seam from np.roll streaming disappears with map_coordinates
+  zoom-streaming of one big noise texture.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):

@@ -42,3 +42,4 @@
 - 0.10.1 (2026-12-10): a glimpse of a stall is a still; glimpse the motion into the stop.
 - 0.10.2 (2026-12-10): narration prosody tests E1-E4: fenrir prosody = 15.6 st; gain and style rows do not add accents.
 - 0.10.3 (2026-12-10): ground-POV look-dev lessons (skyline vs event elevation, river visibility, sun vs sky strength, grass clumps, flash glow mask).
+- 0.11.0 (2026-12-10): new section 3j from the Io look-dev: crescent vs hole in the stars, split ground/sky adaptation, the 40 m squeeze, radial boundaries, matte basalt, horizon-hidden Sun, plume top, phrase check without the API, comp bbox speed-ups.
