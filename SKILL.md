@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.9.5, 2026-12-10)
+# Space CGI Artist (living skill, v0.9.6, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -318,6 +318,15 @@ TESTED (numpy prototype in radiance units of the solar disc, B_sun ~ 1.6e9 cd/m2
   equivalent radius), never from a hidden centre. Full-strength eye glare whites out a 5 deg frame and erases the rim
   silhouette: scale it to 1-3 % (a squint) for the picture. A global tone curve turns the inner corona into a white
   blob: give it its own log/local exposure (as we do for planet discs) and a ~2 deg lens for prominences and beads.
+
+- TESTED (Mercury comp, 5 beats judged by eye, 12-10): plate x E_disc (the lamp of strength 1 gives a cos i / pi)
+  + sky radiances x B_sun, then the eye:
+  - Leave black ground OUT of the adaptation mean (a 1e-4 floor dragged La 4x down and greyed the dawn sky).
+  - Risen Sun: picture veil <= 0.05 % of Stiles-Holladay; 0.6-2 % turned the airless sky and the shadows into fog.
+  - Local adaptation (geometric-mean blur ~0.5 deg) only DARKENS: La_loc = sqrt(La_loc^2 + La^2); a plain local mix
+    lifted the dark sky to grey, a hard max left a ring.
+  - A smooth corona reads as "the Sun is about to rise"; ~26 random angular cosines (k 18-140) as fine radial rays
+    made it read as a corona.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
