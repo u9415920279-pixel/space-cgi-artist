@@ -41,3 +41,4 @@
 - 0.10.0 (2026-12-10): Facts from a 30-video month prep: superlatives fail against the recent past (2080 vs 2020 conjunction), paraphrased "last words", sequel spacing, real systems break cliches (Kepler-16 B = 1.6 % light).
 - 0.10.1 (2026-12-10): a glimpse of a stall is a still; glimpse the motion into the stop.
 - 0.10.2 (2026-12-10): narration prosody tests E1-E4: fenrir prosody = 15.6 st; gain and style rows do not add accents.
+- 0.10.3 (2026-12-10): ground-POV look-dev lessons (skyline vs event elevation, river visibility, sun vs sky strength, grass clumps, flash glow mask).

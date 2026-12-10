@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.10.2, 2026-12-10)
+# Space CGI Artist (living skill, v0.10.3, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -353,6 +353,22 @@ TESTED (numpy prototype in radiance units of the solar disc, B_sun ~ 1.6e9 cd/m2
     the climb): with sparse plates the ground lit at the half-Sun level leaked into the bead frames.
   - Story words vs light: as the Sun climbs, shadows SHORTEN and retreat from the viewer; what races toward you is
     the light front off the rim ("sunlight sweeps toward you", not "shadows race toward you").
+
+- TESTED (Tunguska look-dev, 8 probes, 2026-12-10):
+  - Check the SKYLINE ELEVATION before building a ground-POV event scene. An 18 m forest edge 90 m away stands
+    10 deg high and hid a 6.8 deg airburst. Keep skyline depression/elevation < event elevation - 3 deg: push the
+    trees across a river or valley, or raise the eye.
+  - To see water below a bank, the eye height h must satisfy (h + drop) / d_far < h / d_edge. A seated eye 1.55 m up
+    could not see a river 9 m below a bank 25 m away; a high porch (eye 2.2 m) shows a strip 2.3-5.0 deg down.
+  - Sun lamp strength must match the physical sky: Sky Texture (multiple scattering) at strength 1 lit the ground
+    like ~13 W/m2. A sun lamp of 1 was invisible and the scene went flat grey and shadowless. Sun 100 gave
+    direct:diffuse ~3.5:1 at 27 deg elevation. Measure ground pixels in the linear plate (L = albedo x E / pi).
+  - Grass: 45 thin bent blades per instanced clump (5,000 clumps) read as a meadow at 540 px; squashed icosphere
+    tussocks read as white pyramids.
+  - A sitting witness reads best on the LEFT third (Shorts buttons are on the right), head on the skyline, the event
+    1/5 of the frame away from the head.
+  - Flash comp: put the scattered glow only where the light pass has alpha 0 (the sky). A veil over everything
+    erased the witness, who should go to silhouette.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
