@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.9.1, 2026-12-10)
+# Space CGI Artist (living skill, v0.9.2, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -276,6 +276,28 @@ TESTED (numpy heightfield, 3 look-and-fix rounds against low-Sun orbital imagery
   times the lit fraction (bounce from sunlit ground), not black and not a constant.
 - At Sun 1 deg ~80 % of a cratered plain is in shadow, at 3 deg ~50 %, at 8 deg ~20 %: at sunrise only rims and crests
   light up first; that IS the shot.
+
+## 3i. Sunrise without air: corona + zodiacal light, eye glare, the horizon as an occulter (2026-12-10)
+STUDIED (LADEE star-tracker sunrise 2014; Apollo 17 sunrise sketches; F-corona review arXiv 2202.11533):
+- Before an airless sunrise the first light is the coronal + zodiacal light (CZL), lenticular, along the ecliptic;
+  LADEE saw NO rays or horizon glow (the Apollo-sketch features), so draw CZL only.
+- F-corona / zodiacal light: brightness ~ elongation^-2.33 along the ecliptic, ^-2.55 across (5-50 deg); round inside
+  ~1.9 solar radii; ~ r^-2.3 with the observer's distance from the Sun (Helios). Consequence: in SOLAR RADII the CZL
+  pattern looks almost the same from any planet (brighter by r^-2.3, but the Sun is wider by 1/r): it scales with the
+  Sun's apparent size. On a world with ~0 axial tilt, at the equator, the cone stands vertical over the sunrise point.
+TESTED (numpy prototype in radiance units of the solar disc, B_sun ~ 1.6e9 cd/m2):
+- Corona: Baumbach 1e-6 (0.0532 rho^-2.5 + 1.425 rho^-7 + 2.565 rho^-17) gives ~1.3e-6 at 1.1 R and ~2e-8 at 2 R.
+- The CZL is NOT faint near the Sun: ~0.4 cd/m2 with the Sun 8 deg down at Mercury, ~4 cd/m2 at 3 deg (twilight
+  levels, ~1000x our night sky). A pre-dawn on an airless world is a colourless glowing cone over a black ground.
+- Eye glare (Stiles-Holladay L_veil = 10 E / theta_deg^2) from even a sliver of photosphere outshines the whole
+  corona by 1e3-1e5: the cone goes OUT the moment the limb shows and comes back if the Sun sinks again.
+- Render the sky with ABSOLUTE eye adaptation (exposure ~ La^-0.735 as in our night comps). Normalising each still to
+  its brightest pixel made every pre-dawn sky the same flat grey (round-1 failure). A 16 deg lens shows only a
+  gradient; use 40-60 deg for the cone, a long lens for the corona on the rim.
+- When the Sun hangs just below a horizon (Mercury's stalled sunrise: limb <= 0.21 deg down for 4.2 days at the right
+  longitude) the INNER corona (650-6300 cd/m2) sits on the rim = a days-long total eclipse with a crater rim as the
+  Moon; rim notches of ~10 m at 3 km decide where it shines through; chromosphere pink and Baily's beads before the
+  real sunrise. Run the numbers BEFORE the storyboard: here they turned "4 days of dark" into the best shot.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
