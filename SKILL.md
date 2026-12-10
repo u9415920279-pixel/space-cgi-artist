@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.11.0, 2026-12-10)
+# Space CGI Artist (living skill, v0.12.0, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -401,6 +401,52 @@ TESTED (numpy prototype in radiance units of the solar disc, B_sun ~ 1.6e9 cd/m2
 - TESTED (comp speed, Tunguska): compute expensive elements (trails, glows, dust) only inside a bounding box of where
   they can be; 4 stills dropped from minutes to 15 s. A seam from np.roll streaming disappears with map_coordinates
   zoom-streaming of one big noise texture.
+
+## 3k. Under Saturn's rings, above the clouds (physics + look-dev of a winter-day Short, 2026-12-10)
+STUDIED (Cassini/JPL releases PIA02241, PIA07551, PIA08948, PIA08253, PIA17176):
+- The rings' UNLIT face looks like a photographic negative: the dense B ring dark, the thin C ring and Cassini
+  Division glowing, A in between. Model per radius: I/F = (w P / 4) mu0/(mu0 - mu) (e^-tau/mu0 - e^-tau/mu)
+  + Saturnshine ~0.003 x albedo x (1 - e^-tau/mu); a 5 km tau profile with the real gaps (Maxwell, Colombo,
+  Huygens, Encke, Keeler) gives the fine banding for free.
+TESTED (numpy renders + calculation):
+- In daylight the rings are faint, like the Moon by day; they become the subject only in ring shadow: dark sky,
+  stars, a glowing arch. Build the drama around the shadow, not around noon.
+- Find the day before the look: scan latitude x solar declination for the sequence of rings in front of the Sun.
+  At 40 S, declination 24: the Sun rises behind the B ring (65 min of dark day), rides the Cassini Division for
+  108 min around noon (T 0.5-1.0), and goes back behind B 65 min before sunset. At the B edge T jumps 0.006 -> 0.78
+  in 15 s of Saturn time.
+- Through the B core (tau 4.5, slant x2.5) the Sun is ~1.6e-5 of itself: magnitude ~ -10, a brilliant star in the
+  dark ring band. Through the thinner parts of B it is a dim sun (T 0.005-0.008). "Almost no light" is true;
+  "no light" is not.
+- The ring-shadow edge on the clouds is a near east-west line that moves ~2 km/s across it (the planet turns
+  under a pattern fixed to the Sun at 7.4 km/s). Looking north at the Sun, the light arrives from BEHIND you and
+  runs across the deck to the horizon in ~11 min; the high air is lit before the deck, like twilight overhead.
+  Ray-march the ring transmission at every scatter point and every surface hit and these effects appear by
+  themselves.
+- 1-bar air: Rayleigh tau ~0.22 at 550 nm (H2 column 2.5e30 /m2 x ~1e-31 m2) + haze; near the deck extinction
+  e-folds in ~100 km, so beyond ~100 km everything goes milky. That is physics: keep a strong foreground.
+- A Lambert direct term already has n.l in it; multiplying it again by sin(sun altitude) made our noon dim and flat.
+- Cloud tops as a heightfield: round sqrt-domes read as rocks. Warped Worley domes (height x0.6, edge exponent
+  0.7) inside a cluster mask, puffs everywhere, rare tall towers read as cloud. Backlit tops need a silver-lining
+  term (Henyey-Greenstein g 0.75 x grazing^4); without it every cloud facing away from the Sun is a dark rock.
+- Dome light measured, not guessed: integrate the sky and the glowing rings over the hemisphere (irradiance on a
+  horizontal plate) and scale the sky part by the local ring transmission. The ring glow alone lights the deck at
+  ~5e-4 of full sunlight.
+- Exposure for a day that swings x130: per-frame eye adaptation La = max(geomean, 0.07 p99.5, 0.6 x clipped mean),
+  filtered causally in log luminance (brightening tau 0.45 s, darkening 1.6 s, reset at cuts), so a burst flashes
+  white and settles and a switch-off sinks into black before the arch emerges.
+
+## 3l. Pipeline lessons (2026-12-10, a full disk and a black-hole Short)
+- TESTED: three heavy numpy jobs at once on 8 GB RAM grew the pagefile until C: was full; two renders died ("No
+  space left", MemoryError). Run at most two heavy jobs; check free RAM and disk before the second.
+- TESTED: comp frames as JPEG q97 4:4:4 are ~0.65 MB vs ~1.7 MB PNG at 1080x1920 and look the same after the
+  finish's grain; write to a .tmp and rename, so a crash never leaves a half frame.
+- TESTED (black hole, Schwarzschild ray tracer): the crowded myth is "your friend freezes at the horizon forever".
+  The true view: the direct image slips just inside the shadow edge (~9 deg of a 14.3 deg shadow), reddens and
+  fades by e every ~20 s of flux; a second image (light round the far side) appears ~3 min older on their watch,
+  bluer at first, outshines the first for minutes, then fades too. "You'll see them twice" is new AND correct.
+- TESTED: an on-screen clock lives at 90-140 px from the top (1080 wide); captions start at >= 190 px; keep the
+  subject between 0.2 and 0.65 of the height. Fade labels with the light they label (alpha from log flux).
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
