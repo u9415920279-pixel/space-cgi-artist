@@ -31,3 +31,4 @@
   wear, rolling plains, round fresh rims), horizon-scan shadows with physical bounce fill, shadow fraction vs Sun height.
 - 0.9.2 (2026-12-10): section 3i - sunrise without air: CZL power laws and their distance scaling, Baumbach corona,
   eye glare that switches the cone off, absolute eye adaptation, the horizon as a days-long occulter on Mercury.
+- 0.9.3 (2026-12-10): 3i rounds 2-4 - fixation-weighted adaptation, photopic slope, glare from the visible limb, squint-scaled veil, local exposure for the corona.

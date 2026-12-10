@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.9.2, 2026-12-10)
+# Space CGI Artist (living skill, v0.9.3, 2026-12-10)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -298,6 +298,12 @@ TESTED (numpy prototype in radiance units of the solar disc, B_sun ~ 1.6e9 cd/m2
   longitude) the INNER corona (650-6300 cd/m2) sits on the rim = a days-long total eclipse with a crater rim as the
   Moon; rim notches of ~10 m at 3 km decide where it shines through; chromosphere pink and Baily's beads before the
   real sunrise. Run the numbers BEFORE the storyboard: here they turned "4 days of dark" into the best shot.
+- Rounds 2-4 of the prototype: adapt to 0.6 x the brightest-5 % log-mean + 0.4 x the whole field (the viewer looks
+  at the glow); the La^-0.735 night slope only below ~10 cd/m2, ~0.95 above (else any frame with the Sun is white).
+  Near the Sun the CZL is a broad dome, not a narrow cone. Compute glare from the VISIBLE photosphere (centroid +
+  equivalent radius), never from a hidden centre. Full-strength eye glare whites out a 5 deg frame and erases the rim
+  silhouette: scale it to 1-3 % (a squint) for the picture. A global tone curve turns the inner corona into a white
+  blob: give it its own log/local exposure (as we do for planet discs) and a ~2 deg lens for prominences and beads.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
