@@ -32,3 +32,4 @@
 - 0.9.2 (2026-12-10): section 3i - sunrise without air: CZL power laws and their distance scaling, Baumbach corona,
   eye glare that switches the cone off, absolute eye adaptation, the horizon as a days-long occulter on Mercury.
 - 0.9.3 (2026-12-10): 3i rounds 2-4 - fixation-weighted adaptation, photopic slope, glare from the visible limb, squint-scaled veil, local exposure for the corona.
+- 0.9.4 (2026-12-10): 3h tested in Blender - view-adapted grid, camera-spot search, "too rough = black", flat landing-plain recipe from an Apollo reference, boulder rules.
