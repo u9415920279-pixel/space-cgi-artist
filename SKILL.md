@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.19.1, 2026-12-11)
+# Space CGI Artist (living skill, v0.19.2, 2026-12-11)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -621,12 +621,26 @@ TESTED on our own comp (numpy sky, sky-only test plates, 360-1080 px):
   about half the interval (180 deg); sharp frames of fast clouds look choppy. At x20,000 (an Earth day in ~5 s) a cloud
   moves km per frame: use a 180-deg shutter (sub-samples over half the interval), octaves drifting slightly differently
   so the deck morphs, and ramp the speed up from a legible x600.
+  CORRECTED (TESTED, Proxima probe clip 12-11): at x30,000 a 6 m/s deck moved 7 km a frame, more than a 4 km cloud
+  system: with the shutter it smeared into an even haze ("nothing moves"), without it, it strobes. Rule: a texture may
+  move at most ~1/4 of its feature size per frame. Give the clouds their own clock capped at ~x500 (tabulated integral of
+  min(rate, cap), so any frame renders alone); the on-screen counter carries the real x30,000. Measured: sky change per
+  frame median 2.1 -> 0.24 levels, and the deck now visibly races across the frame.
 - STUDIED (computed): under a ~3,000 K star the sky looking INTO the star is mostly aerosol forward scatter in the
   star's own colour; with 60 % chromatic adaptation it reads brown, not pale grey-blue (0.6 -> 0.8 moved blue by
   7 levels). Brown is dark orange: lift the exposure so it reads cream; judge adaptation on the real plate.
 - TESTED (synthetic): a stellar flare = a hot blackbody added to the quiet star, plus an eye adaptation state
   integrated over the whole video (fast up, slow down, reset at a flash-forward cut), gives the flash and the slow
   recovery with no fake effect. Draw a resolved sun with its own highlight curve, or its glare flattens it to a blob.
+- TESTED (Proxima look-dev 12-11, before/after stills): (1) a highlight curve applied per channel clips R, G and B to 1
+  and a 3,000 K disc goes white while the narration says "warm orange": compress LUMINANCE and keep the hue
+  (out = x/Y * (1 - e^-Y)), spill only ~35 % of any clipped channel. (2) Point stars added BEFORE the global Reinhard
+  curve lose their contrast: a point 4x brighter than the sky came out 0.89 vs 0.69; add points AFTER the curve with
+  their own 1 - e^-x curve, a sharp core + a ~4 px irradiation glow (Venus-bright points look bigger than they are).
+  (3) A flare glimpse at frame 0 at full exposure washed the whole frame to cream and the eye landed on the horizon;
+  on the telephoto with a squinting eye (exposure x0.2, starting partly adapted) the sky reads blue-white, the white-hot
+  patch erupts on the giant disc and the disc is the first fixation. (4) Changing any clock (here the cloud clock)
+  moves every derived frame, frame 0 included: re-check the approved glimpse after it (a cloud band slid over the star).
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
