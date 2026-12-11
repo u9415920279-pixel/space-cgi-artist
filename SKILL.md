@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.19.2, 2026-12-11)
+# Space CGI Artist (living skill, v0.20.0, 2026-12-11)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -658,6 +658,38 @@ TESTED on our own comp (numpy sky, sky-only test plates, 360-1080 px):
   patch erupts on the giant disc and the disc is the first fixation. (4) Changing any clock (here the cloud clock)
   moves every derived frame, frame 0 included: re-check the approved glimpse after it (a cloud band slid over the star).
 
+## 3s. Ejecta as a sunlit dust medium; a moving body over static plates (DART hybrid, 7 comp rounds, 2026-12-11)
+TESTED on analytic stand-in plates (the Blender plates were still queued); the physics part is STUDIED:
+- Render ~300k mass packets as a medium, not as dots: splat optical depth T and T*S per packet, then
+  L = L_behind * exp(-T) + (sum T*S / sum T) * (1 - exp(-T)), with S = w * P_HG(theta) / 4 pi (w 0.3, g 0.45) and
+  theta from each packet's own sun-camera geometry. Self-dimming, a bright opaque base and see-through rays come free.
+- Give each packet ONE blur scale by the packet count around it (fine 1.6 px, 3x, 8x). Choosing the scale per PIXEL
+  let the coarse blur spread the opaque core (T ~ 1000) over half the frame: a bright "bowl" with a dark arc.
+  Measure before redesigning: a count of packets in the bowl region found none, so it was the renderer, not the
+  physics. Tilting the cone to "fix" it first only turned one filament into a vertical beam.
+- A packet near the camera is a cloud tens of metres across: cap its surface density as if it were >= ~260 m away,
+  or it becomes a wall.
+- Keep the fast fine dust faint (area per mass ~ v^0.2; v^0.55 made the cone full-size at 3 s and left the time-lapse
+  nothing to grow). The growth that reads: narrow jets at 1 s, wide rays at 20 s, half the sky at 2 min.
+- Fine grain only where packets are dense (the rays); everywhere else a smooth medium. Uniform per-packet blobs read
+  as snow at 1080 px.
+- STUDIED, crater scaling for a porous target (mu 0.4): v ~ x^(-1/mu), launch time ~ (x/R)^(1+1/mu) * T_crater,
+  mass faster than v ~ v^(-3 mu). In 5e-5 m/s2 a 25 m crater grows for ~10 min, so slow ejecta keep leaving for
+  minutes and the base stays bright through a time-lapse. Sample speeds log-uniform with mass weights, or the fast
+  tail gets a few hundred packets out of 300k.
+- A body that moves across the sky over static plates: cut it out by its mask, move it in 2D with its depth, the
+  airless black sky behind it needs no fill. Do positions in the inertial frame and rotate into the ground's frame
+  (from Didymos, spin 2.26 h: Dimorphos sinks 2.15 deg/min, the sky drifts 2.65 deg/min). The ground's own lighting
+  stays as rendered; keep the time-lapse short enough (the Sun moved ~10 deg in our 3.5 min).
+- Vacuum at a fixed exposure for sunlit rock: no stars (the brightest are ~1/300 of a rock pixel), Earth at mag -8.5
+  ~2.5x a rock pixel (one honest bright point). A ~1 ms impact flash giving ~0.2 of the Sun's irradiance is a lens PSF
+  (Gaussian core + power-law halo) that whites the frame out for 2-3 slow-motion frames.
+- Hypervelocity needs slow motion, labelled: at 6 km/s from 1 km a spacecraft crosses the frame in ~0.03 s; x100
+  gives ~3 s. A 19 m craft at 950 m is ~26 px: render it once through a narrow lens (3 deg, 512 px), lit by the
+  scene's sun, and use it as a scaled sprite.
+- In a 9:16 frame a cone seen side-on opens UPWARD from the impact: put the body at ~0.39 of the height with a
+  wide lens (74 deg) so the fan has sky above it; at 60 deg it ran into the title block.
+
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
 - Silhouette first, at real scale: a 1.8 m reference in front and side views before any detail.
@@ -717,6 +749,10 @@ STUDIED (3 leading space videos measured with ebur128 + numpy; published mixing 
   (break before the key word).
 - Benchmark (pro long-form narrator, measured): 2.7 words/s, 2.6 pauses per 10 words, p90 pause 2.4 s,
   melody range 15.7 st, 3.5 accents/s.
+
+- TESTED: Kokoro phoneme hints with non-ASCII IPA crash on a Windows console (cp1252) unless PYTHONIOENCODING=utf-8.
+- TESTED: "moved a moon" was heard as "moved to moon" (the article reduced to a schwa); one more word ("a whole moon")
+  fixed it, WER 0. A rare name with an IPA hint ([Didymos](/dˈɪdəmɑs/)) went from "to demos" to "Didamas".
 
 ## 5. Long video packaging (first long video of a Shorts channel)
 STUDIED (YouTube Help / Creator Insider / third-party data, 2025-2026):
