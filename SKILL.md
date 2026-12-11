@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.12.3, 2026-12-11)
+# Space CGI Artist (living skill, v0.13.0, 2026-12-11)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -455,6 +455,29 @@ TESTED (numpy renders + calculation):
   bluer at first, outshines the first for minutes, then fades too. "You'll see them twice" is new AND correct.
 - TESTED: an on-screen clock lives at 90-140 px from the top (1080 wide); captions start at >= 190 px; keep the
   subject between 0.2 and 0.65 of the height. Fade labels with the light they label (alpha from log flux).
+
+## 3m. A point Sun, a giant fixed moon and a thin blue haze (Pluto look-dev, 12 probes, 2026-12-11)
+TESTED on our own comp (sky in numpy, ground from Blender plates, eye adaptation):
+- A Sun that must read as "a blinding star", not a disc: put its whole flux in a ~1 px splat, then CLAMP before the bloom
+  (L x expo <= 40). Unclamped, a 1e7 cd/m2 pixel through an 18 px bloom made a flat white 14 px disc = a full Moon.
+  The glare is the eye's: a veil ~0.10 E / theta^2 (theta in deg, E in lux) plus a ciliary corona of thin radial
+  streaks (0.05 E C(phi) / (theta^2 + 0.15), fading out by ~7 deg). The streaks show over dark ground, not over sky.
+- Squeeze a bright disc for the eye with ONE factor over the whole disc. A per-pixel blend (compress only the bright
+  pixels) is not monotonic: it painted a bright rim along Charon's terminator.
+- Adapt to the geometric mean of the WHOLE view: a black day sky lets the ground look normal; a bright twilight sky
+  holds the eye down and the land falls to silhouette, as it should.
+- Rods: desaturate only below ~0.0003-0.012 cd/m2. With the old 0.001-0.1 a 0.01-0.03 cd/m2 twilight haze went flat grey;
+  now it stays deep blue (mesopic vision keeps some colour down to ~0.005).
+- Do not modulate a haze in altitude to fake "layers": with log-spaced ray samples it painted horizontal bands, and
+  thin layers are invisible from the ground anyway (seen edge-on only from space).
+- Place the sunset first: the Sun set behind a 1.3 km ridge at ~10 deg altitude until we moved the ridge 23 deg aside.
+  Compute the setting azimuth, keep the horizon clear there; a 2 km horizon (small world) is the drama.
+- Forward-scattering haze (two-lobe HG, g 0.85 / 0.45) gives a large blue aureole round a high Sun and a blue dome
+  over the setting point: the whole "blue sunset" needs no tricks.
+- Physics that became the story: where the Sun only dips ~20 deg at midnight, high haze (> R(1/cos 20 - 1) = 76 km on
+  Pluto) stays sunlit all night: a blue twilight with only stars brighter than ~mag 3-3.5, not a black starry sky.
+- Phrase check caught a 9-day-old Short with nearly our title and our "the Sun is just a dazzling star, dusk" line.
+  Search the title AND each narration line's key image; retitle by the angle only we have (here a whole day and night).
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
