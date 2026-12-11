@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.21.0, 2026-12-11)
+# Space CGI Artist (living skill, v0.22.0, 2026-12-11)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -709,6 +709,17 @@ STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
   topology drills; lunar lander; lighthouse; temple portico; rover; GN habitat + rock field; hero spacecraft.
   Pass checks: silhouette match >= 0.85 at 120 px vs a reference, zero non-manifold edges, triangle budget,
   render-time budget at 50% resolution.
+- TESTED (exercise 1, astronaut, 2026-12-11; work/_training/astronaut/astro_build.py): a pressurised suit from the
+  CC0 Blender Studio male base mesh (assets_dl/human-base-meshes, 10.6k verts, A-pose arms ~23 deg out = fine for a
+  standing astronaut): scale to 1.75 m, push every vertex out along its normal, voxel-remesh, smooth, cut the head off
+  at the neck ring. Inflate 0.026 m read as a white bodysuit (calves, buttocks, pecs); 0.040 m + voxel 0.014 m +
+  Smooth 0.8 x 24 reads as a pressurised suit (fingers merge into mittens, anatomy washes out); +0.022 m extra below
+  z 0.2 m gives lunar overshoes. Bellows: sin^2 rings (0.032 m pitch, 0.010 m deep) at knees/elbows show only close up.
+  Helmet shell + gold visor cap + neck ring + PLSS 0.46x0.25x0.64 m with OPS on top, top at the helmet centre: the
+  helmet + pack silhouette alone carries the read at 30 px. ~49k tris, built + 4 views (480x800, 24 spp) ~3 min.
+  A gold visor in vacuum mirrors black sky: it reads gold only where it mirrors the ground (physics, not a bug).
+  Material split by face centre leaves jagged cuffs: next time use a distance band or separate cuff rings.
+  Blender -b: render.filepath must be ABSOLUTE (a relative path rendered and saved nothing, no error).
 
 ## 3c. Sound and music
 STUDIED (3 leading space videos measured with ebur128 + numpy; published mixing studies):
