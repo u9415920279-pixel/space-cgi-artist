@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.15.0, 2026-12-11)
+# Space CGI Artist (living skill, v0.16.0, 2026-12-11)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -518,6 +518,26 @@ TESTED on our own comp (numpy sky, sky-only test plates, 360-1080 px):
   last moment threw the newest end out of the frame.
 - Two labels meet when the hero passes a named star (Regulus at 0.9 deg = 24 px apart). Keep the hero's label fixed and
   move the star's label up-left, with a leader line, whenever it is within 90 px of the hero.
+
+## 3o. A night lit by a new point source (nearest-star black-hole look-dev, 2 comp rounds, 2026-12-11)
+- TESTED: a sky lit by a source in frame is NOT blue near it. Single scattering with clean-air aerosol (tau 0.05,
+  g 0.72) gives B/R 1.1-1.35 within 45 deg of the source and ~2.2 at 75-105 deg; a frame that looks toward the source
+  came out grey. Colour the LIGHT by the source's spectrum, not only the sky model: a ~25,000 K flare (TDE_RGB
+  0.82/0.95/1.35, B/R 1.65) multiplies sky, sky-on-ground and direct light, and only then the night turned blue.
+- TESTED: for "night turns bright" stories keep a night exposure: expo ~ La^-0.80 (not the eye's ~0.69). From 2e-4 to
+  1,700 cd/m2 the sky goes from near-black to a mid slate blue (display ~0.3), never to grey day; day shots keep 0.69.
+- TESTED: a sky that is linear in the source's illuminance (bh_sky.point_sky) is computed once per view at 1 lux and
+  scaled per frame; the static star layer too. Only the point, its glare and the lake mirror change per frame.
+- TESTED (bug, 215 px in one view): Lanczos-resized mask plates ring below 0 at edges; a distance channel divided by a
+  near-zero mask sum then gives exp(+huge) = inf and NaN pixels (black specks on cloud edges in JPEG). Clip every
+  resized mask to [0, 1] and distances to >= 0, or resize masks bilinear; check np.isfinite on the first HD frame.
+- TESTED: a still lake = the composited image mirrored about the horizon, sampled at the projected mirror direction
+  (exact for distant land and sky), times Schlick Fresnel (0.02 + 0.98 (1 - sin|alt|)^5), plus 2 px of anisotropic
+  ripple noise (finer toward the far shore). The specular point itself is often off frame: at 36 deg up with a frame
+  bottom at -27 deg its reflection is not in shot - do not fake it.
+- TESTED (trap): a "full Moons" counter is the promise device for a brightening: Day 1 brighter than Venus -> 10,000
+  full Moons exactly when the voice says "ten thousand times" -> 48,000 at the peak. The counter must agree with the
+  narration at the moment the number is spoken.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
