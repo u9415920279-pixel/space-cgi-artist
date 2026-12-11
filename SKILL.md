@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.17.0, 2026-12-11)
+# Space CGI Artist (living skill, v0.18.0, 2026-12-11)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -569,6 +569,35 @@ TESTED on our own comp (numpy sky, sky-only test plates, 360-1080 px):
   ragged edge where fingers poke out, [O III] green only in the outer half. 3 rounds: emoji-blob -> flames -> remnant.
 - STUDIED -> used: rock art in a twilight frame faces away from the dawn glow and drops to silhouette; lift the near
   rock (distance < 12-60 m from the mask pass) x2.5 like an eye looking at it, keep the sky exposure.
+
+## 3q. A sky lit by giant rings: horns, Earth's shadow with a refracted rim, fireworks (rings New Year look-dev, 2026-12-11)
+- TESTED (geometry): compute the view before writing the script. From 34 S at solar midnight in late December, Earth's
+  rings are not an arch with a black bite: the lit parts are two HORNS rising from the E and W horizons, and Earth's
+  shadow takes the whole middle (az -45..+45). The shadow edge on the sky runs nearly PARALLEL to the ring bands (from
+  az 50 / alt 4 on the B ring to az 23 / alt 31 on the A ring), so the coloured rim is a thin line along each horn's
+  inner side. Our first script and description were wrong on all three counts.
+- TESTED (photometry): lit-face I/F = w P(alpha)/4 * mu0/(mu0+mu) * (1 - exp(-tau(1/mu0 + 1/mu))). At grazing view the
+  B ring saturates (uniformly bright; structure only in low-tau rings and gaps). Backscattering phase law
+  P = 6.5 exp(-(alpha - 20)/50) gives 3,000-12,000 cd/m2 for the horns and ~300 lux on the ground: sunset, not "a
+  cloudy afternoon". Check every brightness claim in the script against the numbers.
+- TESTED: Earth's shadow on a distant screen = Sun's disc (penumbra) + refraction beta(h) = 0.0204 exp(-h/7.5 km) +
+  limb Rayleigh, aerosol, ozone (Chappuis) and clouds below ~12 km + defocusing. The edge reads lilac (ozone), then
+  copper, then deep red ~100 km inside (0.7 deg on the sky). Aim the telephoto at the rim/B-ring crossing.
+- TESTED: add our own air in front of a giant sky object: Kasten-Young air mass + ozone air mass turn the horn feet
+  gold -> orange (the biggest beauty win), and the sky glow the object causes (89 cd/m2 low, 10 at the zenith) makes a
+  shadowed part VANISH into twilight rather than go black. Opaque parts still hide the stars (cov = 1 - exp(-tau/mu)).
+- TESTED: sub-pixel ringlets alias into dotted lines; 4 radial sub-samples per pixel only made dashes. Filter the
+  source instead: a mip chain of the tau profile (Gaussian sigma 0.5 x the pixel's radial footprint, from the gradient
+  of the hit radius on an 8x coarse pass) gave a clean thread.
+- TESTED: one log shoulder for sky + rings put every ring at sRGB 0.92-0.95 (a flat cream slab). Split the curve:
+  below 120 cd/m2 the blue-hour sky curve 0.27 (Y/95)^1.1; above it yk + (0.97 - yk)(0.35 q + 0.65 q^1.8),
+  q = log(Y/120)/log(25,000/120); plus clarity (log Y minus its 5 px blur, x0.9) only above ~300-1,500 cd/m2.
+- TESTED: point sources in a bright twilight sky vanish when their flux is spread by a 0.7 px Gaussian (Jupiter at
+  -2.6 came out at the sky's level): use the eye's point-source contrast (gain ~10, a faint 3 px glow).
+- STUDIED -> used: fireworks at 1 km: shells burst at 250-350 m and open 150-220 m wide (v0 ~100 m/s, drag tau ~1 s),
+  0.24 s streaks (eye + shutter), willows 0.8 s, ~25,000 cd per star so they read as colour; the reflection mirrored in
+  the water with a vertical ripple smear; the sound arrives ~3 s after the light (343 m/s) with an echo off the far
+  shore. A clock counter (23:59:44 -> 00:00:00) is the promise device; the glimpse shows 00:00:02 "2027".
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
