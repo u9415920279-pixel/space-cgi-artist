@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.12.2, 2026-12-10)
+# Space CGI Artist (living skill, v0.12.3, 2026-12-11)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -269,6 +269,11 @@ TESTED (four rounds of 540x960 probes and comps, each looked at on a contact she
 - A procedural Moon reads at 40-120 px if the maria sit at their real selenographic positions, are UNITED (max, not
   multiplied) with ragged noise edges, and Tycho's rays are soft and short; round separate blobs read as a toy.
 
+STUDIED (12-11: Gurney's seven moonlight tips, day-for-night guides, night-painting tutorials; learning/2026-12-11-moonlight-night-grade.md):
+  a moonlit land reads cool grey and LOW chroma (our rod model already does this), shadows unified into one family
+  and lifted (crushed black shadows give a fake night away), the whole frame NOT too dark (median ~25-32 L*), the sky
+  a mid value above the darker land, darkest darks in the foreground, pale moonlit stone the lightest land, warm
+  practicals (windows, fires, lamps) the one accent; bright green foliage betrays a fake night (olive grey-green ok).
 ## 3h. Airless cratered ground at a grazing Sun (study + numpy exercise for a Mercury Short, 2026-12-10)
 STUDIED (a 2-min Geometry Nodes moon-surface tutorial read from captions and frames; a 52k-view competitor Short):
 - GN crater: Voronoi distance -> Subtract 0.1 -> Map Range 0-0.2 -> Float Curve (bowl rising to a small rim peak, the
