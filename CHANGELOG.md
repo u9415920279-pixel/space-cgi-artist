@@ -48,3 +48,4 @@
 - 0.12.2 (2026-12-10): section 6: ancient skies come from JPL Horizons (BC dates, barycenters), not astropy's plan94; query the Moon too.
 - 0.12.3 (2026-12-11): section 3g: how a moonlit landscape reads (cool grey low chroma, lifted unified shadows, not too dark, warm practicals the one accent).
 - 0.13.0 (2026-12-11): section 3m from the Pluto look-dev: point Sun (splat + clamped bloom + veil + ciliary corona), monotonic disc squeeze, whole-view adaptation, rod threshold that keeps twilight blue, no fake haze layers, place the sunset first, all-night haze twilight, phrase-check each line.
+- 0.14.0 (2026-12-11): section 3n from the Apophis look-dev: how a close asteroid really looks (2012 DA14), 4000 K night white balance, a lens halo before the tone map so star size follows magnitude, trail sampling, stack alignment, label collisions.

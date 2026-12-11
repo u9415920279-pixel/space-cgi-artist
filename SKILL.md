@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.13.0, 2026-12-11)
+# Space CGI Artist (living skill, v0.14.0, 2026-12-11)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -478,6 +478,25 @@ TESTED on our own comp (sky in numpy, ground from Blender plates, eye adaptation
   Pluto) stays sunlit all night: a blue twilight with only stars brighter than ~mag 3-3.5, not a black starry sky.
 - Phrase check caught a 9-day-old Short with nearly our title and our "the Sun is just a dazzling star, dusk" line.
   Search the title AND each narration line's key image; retitle by the angle only we have (here a whole day and night).
+
+## 3n. A naked-eye asteroid crossing a night sky (Apophis 2029 look-dev, 9 test frames, 2026-12-11)
+STUDIED (2012 DA14, 27,700 km, 2013: Brisbane video at 50x, KPNO tracked frames; a Teide-from-La-Palma photo):
+- A close asteroid is just a moving dot among still stars in a time-lapse, and a straight even line in a star-tracked
+  long exposure. No glow, no tail: those would be a lie.
+- A volcano 133 km away over a sea of clouds is a small, pale-blue, low-contrast cone sitting on the cloud tops.
+TESTED on our own comp (numpy sky, sky-only test plates, 360-1080 px):
+- The physical moonless sky (airglow + zodiacal light + stars) tone-maps to neutral grey (~RGB 36,37,40) and looks dead.
+  Use a camera white balance of ~4000 K at night: (0.84, 0.97, 1.28), luminance-normalised, blended in as adaptation
+  falls from 0.05 to 0.001 cd/m2, with dusk left neutral. The result is navy at the same brightness.
+- After Y/(1+Y) every star above ~mag 4 clips to the same 2 px dot (Regulus 1.35 = a mag-3 star). Add a lens halo to
+  the point layer BEFORE the tone map (0.05 x Gauss 2.5 px + 0.03 x Gauss 8 px at 1920 px height). The halo is ~4x the
+  sky at mag 1.3, ~1x at mag 2.8 and gone by mag 4, so size follows magnitude.
+- Sample a moving point's trail at least once per pixel of motion: 12 samples over 4 min gave a dotted line at 1080 px,
+  48 a smooth fading tail.
+- Align a stacked path on the sky you show, at a moment chosen so both ends of the path stay in frame. Aligning on the
+  last moment threw the newest end out of the frame.
+- Two labels meet when the hero passes a named star (Regulus at 0.9 deg = 24 px apart). Keep the hero's label fixed and
+  move the star's label up-left, with a leader line, whenever it is within 90 px of the hero.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
