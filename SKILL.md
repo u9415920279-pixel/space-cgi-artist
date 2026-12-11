@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.16.0, 2026-12-11)
+# Space CGI Artist (living skill, v0.17.0, 2026-12-11)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -538,6 +538,37 @@ TESTED on our own comp (numpy sky, sky-only test plates, 360-1080 px):
 - TESTED (trap): a "full Moons" counter is the promise device for a brightening: Day 1 brighter than Venus -> 10,000
   full Moons exactly when the voice says "ten thousand times" -> 48,000 at the peak. The counter must agree with the
   narration at the moment the number is spoken.
+
+## 3p. A historical sky, a crescent beside a dazzling star, a telescope zoom (1054 supernova look-dev, 2026-12-11)
+- TESTED: astropy has no UT1 before 1962 and its builtin ephemeris (erfa epv00 + moon98) is good from ~1000 AD. For a
+  medieval dawn compute the Sun and Moon at TT = UT1 + dT yourself (dT ~1,290 s in 1054, Espenak-Meeus, +-100 s) and
+  rotate to the horizon with your own GMST + IAU 1976 precession; make the Moon topocentric (subtract the observer
+  vector: the parallax is ~1 deg near the horizon). Our pair came out 3.3-4.3 deg apart vs the published ~3 deg.
+- TESTED: "today" is not the same calendar date with the old sky: precession moved the Crab 13.5 deg along the
+  ecliptic in 970 years and the Julian date is 6 days off the Gregorian, so on 11 July today the star is lost in the
+  twilight. Show "today" as a dark winter night with the Sun opposite the target (zodiacal light ~ gegenschein).
+- TESTED: a thin crescent (8 % lit, mag -7) through a global tone map or log compression shows as a FULL white disc:
+  its earthshine (1/2,000 of the bright limb) still clips. An eye adapts to the Moon: map the Moon's own range with a
+  gamma ~0.48 to a peak ~3.2 (2,000:1 -> ~40:1), then a small glow. Crescent and ashen disc both read at 15-30 px.
+- TESTED: a dazzling point (mag -6 at night = 10^5 x the sky per pixel) = a hard core whose peak grows with sqrt(flux)
+  (capped) + three Gaussian glows (2, 6.5, 22 px at 1920) with an amplitude ~ log(flux); a 30-px glow at full weight
+  read as a fuzzy Sun, not a star. In daylight the same star needs a 1.3 px core and a ring to be found on a phone.
+- TESTED: a faint star field kept inside a radius (for a zoom) is a visible grey DISC when thousands of sub-threshold
+  stars are summed at a wide FOV. Gate it by FOV (fade in below 2.5 deg). Draw magnitudes from real counts: N(<V)
+  rises 0.3 dex per magnitude in the galactic plane (5 % brighter than V 11.7 in V 7-16); our first power law gave
+  82 % bright stars and a "polka dot" field.
+- TESTED (bug): refraction must be the same for every layer. Stars were lifted by refraction and the nebula texture
+  was not: at alt 13 deg (3.3') and a 0.3 deg FOV that is ~500 px; the nebula sat at the frame bottom. Sample extended
+  textures along the true (unrefracted) ray.
+- TESTED: a telescope zoom = log FOV (32 -> 0.3 deg over 3 s), the target slides from its frame-0 spot to y ~0.42,
+  exposure boost x40-60, and the sky glow subtracted per channel with black = 1 - 1.2/boost (the background stays at
+  night level; a grey "black" or a neutral subtraction from a blue sky turned the field olive).
+- TESTED: a procedural supernova remnant that reads as the Crab: blue-white synchrotron as a Gaussian (sigma 0.62 of
+  the ellipse) fading before the edge, a filament cage of warped-noise ridges, radial only away from the centre (radial
+  sampling everywhere draws rays from the core), integer angle repeats with grid-wrap (else a seam at +-180 deg), a
+  ragged edge where fingers poke out, [O III] green only in the outer half. 3 rounds: emoji-blob -> flames -> remnant.
+- STUDIED -> used: rock art in a twilight frame faces away from the dawn glow and drops to silhouette; lift the near
+  rock (distance < 12-60 m from the mask pass) x2.5 like an eye looking at it, keep the sky exposure.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
