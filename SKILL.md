@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.20.0, 2026-12-11)
+# Space CGI Artist (living skill, v0.21.0, 2026-12-11)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -731,6 +731,38 @@ STUDIED (3 leading space videos measured with ebur128 + numpy; published mixing 
 - Synth recipes: warm pad (5 saws +-8 cents, low-pass 1.8 kHz, 5 s reverb); cold drone (E1 + beating fifth, stretched,
   swept noise band, random pings, 8 s reverb); low riser (noise 200 Hz -> 4 kHz + saw up an octave, -30 -> -6 dB, cut
   before the hit); sub impact (sine 55 -> 32 Hz, 2.5 s decay, peak -6 dBFS).
+
+## 3c+. The dopamine cycle and dread music for Shorts (2026-12-11)
+STUDIED: Salimpoor et al. 2011 (Nat Neurosci 14:257). Dopamine is released twice: in the caudate during the
+ANTICIPATION of a peak, and in the nucleus accumbens AT the peak (the chills). Blumstein et al. 2010 and 2012:
+chaotic noise and abrupt UPWARD pitch jumps raise arousal (p < 0.0001 and 0.029 in 10-s test pieces). The effect
+vanished under a calm video, so the picture must agree with the sound. Further study: Vox on Dunkirk's Shepard tone,
+two composer lessons, The Conversation and Scientific American on horror scoring.
+TESTED on our channel: our most viewed Short had an ordinary swipe-stay rate, but 60 % watched to the last frame and
+the average view was 96 %. Its sound was an 18 Hz bed, breathing, a heartbeat and silence before the impact.
+- The cycle, 2-4 times per Short, the biggest at the payoff:
+  - ANTICIPATION: rotate the device so Shorts do not sound alike. Options: a heartbeat and breathing that speed up;
+    a Shepard-Risset rise (octave partials gliding under a bell-shaped loudness curve, 0.12-0.17 oct/s); a distorted
+    bass pulse with accelerating tempo (72 -> 150 bpm); a semitone string cluster with tremolo, an upward glissando
+    and 40-70 Hz roughness (Psycho's scream quality); a clock that speeds up.
+  - SILENCE: 0.3-0.6 s with EVERYTHING cut, ambience too. Put it in a voice gap; the voice must never be cut.
+    A variant cuts only the music and lets the voice alone lead into the hit.
+  - HIT: for dread, a braam (detuned saws on root, fifth and octave, a filter that snaps open, saturation) plus a
+    stinger (a cluster that jumps up 3 semitones in 0.12 s, plus a noise burst). For awe, a soft felt thump plus a
+    warm chord a major third up.
+- Bed under the whole Short: a metallic drone. Use a sine plus an octave of 3 detuned voices plus a minor second
+  that clashes, through a comb at ~85 % feedback cross-faded by a 0.045 Hz LFO, with a 650-1900 Hz band hard-clipped
+  for grit. Never static.
+- Gentle or sacred topics (a Nativity sky) get eerie wonder, not horror: glass notes, no clash, a major-third bloom.
+- TESTED (our mixes, phone band 180-8000 Hz vs full):
+  - A braam with a strong sub sat 9 dB lower on a phone, and its sub ate the peak headroom. Sub at 0.22 plus a
+    180-1600 Hz tanh band brought the gap to 3.5 dB. The flare hit came out +4.6 dB louder on phones than the old mix.
+  - Heartbeats and impacts need a 200-950 Hz 'skin' transient plus the 3rd partial, or a phone plays nothing.
+  - A Shepard tone with harmonics from 55 Hz filled 70 Hz-12 kHz and sat on the voice. Start it at 2x the root,
+    use 5 octaves, and keep pure sines for awe. While the voice speaks, cut the music by ~5 dB at 2-5 kHz.
+- Pipeline: lay the music on the FINISHED mix (voice plus effects). Read the voice files only to find where speech
+  is: duck the music 7 dB under it, keep music 8-9 dB under the voice level in the gaps, and check that no silence
+  crosses a word before rendering. This retrofits every Short without rewriting its sound script.
 
 ## 4. Narration with a local TTS (Kokoro-82M)
 - TESTED: flowing 9-13-word sentences sound better and are heard better than telegraphic lines.
