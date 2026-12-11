@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.14.0, 2026-12-11)
+# Space CGI Artist (living skill, v0.15.0, 2026-12-11)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -42,6 +42,27 @@ Source: 10 breakout space Shorts (Nov-Dec 2026) taken apart frame by frame; our 
   every 3-5 s.
 - STUDIED (values study): captions are often the brightest thing in the frame; set them at ~200-230 px from the top
   of a 1920 frame with fill ~230, not 255, so the subject owns the brightest pixels.
+
+## 1b. The viewer trap (gate -> promise -> pace -> loop)
+Sources: YouTube Help 12220281 (definitions), Galloway/Gileta 2023 (5,400 Shorts, 3.3 B views), Jenny Hoyos (Creator
+Science 167), vidIQ loop case, Loewenstein's information-gap theory. Creator numbers, not YouTube's: YouTube publishes
+no thresholds. Run `scripts/trap_check.py SHORT_DIR` on beats.json + caps_spec.json BEFORE the final render.
+- Facts: a view = every start incl. replays; an engaged view = stayed past the first seconds, no loops; "stayed to
+  watch" (Studio only) is the real gate number. Our engaged/views proxy (30-48 %) is diluted by replays.
+- STUDIED: viewed-vs-swiped < 60 % rarely spreads, 70-90 % is where breakouts sit; first second "like a thumbnail".
+- STUDIED, 1 GATE (0-1.5 s): frame 0 = the payoff's most striking moment, moving; 3-10-word text = the surprise; first
+  spoken word <= 0.5 s (a silent opening under the text wastes the gate); words a 10-year-old reads.
+- STUDIED, 2 PROMISE (by 3 s): curiosity needs a SPECIFIC open question - tell the viewer what to wait for and put a
+  counter on screen that runs toward it (clock, distance to closest approach, day count, separation closing).
+- STUDIED, 3 PACE: a turn every 3-5 s ("but / then / so"); no silent hold > 0.8 s unless the picture changes hard in
+  it; payoff at 75-90 % of the length.
+- STUDIED, 4 LOOP: end <= 1-1.5 s after the payoff (Hoyos: one second cut from the end lifted retention 83 -> 88 %);
+  the last line read aloud must run into the first line; the last picture leads into frame 0.
+- TESTED (14 own Shorts, 2026-12-11): a pixel match between the last and first frame did NOT go with average % viewed
+  (rho +0.19, p 0.52): the best pixel loop got 84 %, the best viewing (155 %) had no pixel loop but a question loop
+  (viewers rewatch to count "five images"). Build the loop in the story, not only in the pixels.
+- TESTED (trap_check on 4 Shorts in production, 2026-12-11): every one ran 1.9-4.0 s past the last word, and the
+  Apophis cut opened with 2.3 s of no voice. These are now fixed before render, not after.
 
 ## 2. Small human figures in landscapes
 - TESTED (2D test on a Mars frame): a 29 px figure reads only against the brightest haze band; in front of rocks
