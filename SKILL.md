@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.18.0, 2026-12-11)
+# Space CGI Artist (living skill, v0.19.0, 2026-12-11)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -598,6 +598,28 @@ TESTED on our own comp (numpy sky, sky-only test plates, 360-1080 px):
   0.24 s streaks (eye + shutter), willows 0.8 s, ~25,000 cd per star so they read as colour; the reflection mirrored in
   the water with a vertical ripple smear; the sound arrives ~3 s after the light (343 m/s) with an echo off the far
   shore. A clock counter (23:59:44 -> 00:00:00) is the promise device; the glimpse shows 00:00:02 "2027".
+
+## 3r. One long video from Short comps; small debris; clouds at x20,000; light under an M dwarf (2026-12-11)
+- TESTED (code): Blender's lens shift is in units of the LONGER frame side (height for 9:16, WIDTH for 16:9). A comp
+  that projects with shift * sensor_h is right for portrait only. Keep SHIFT in frame heights in the scene, set
+  cam.shift_y = SHIFT * 9/16 for 16:9, write the height-unit value and the focal into the plate json, and let the comp
+  read its lens from the json. With a horizontal sensor fit, px per radian = focal / 36 x the LONG side.
+- TESTED: a chapter driver that imports each Short's comp and plays a window [t0, t1] of its timeline, stretched over
+  the narration (skip the frame-0 glimpse and the end card), reuses old comps without rewriting them. Encode straight
+  into 5-s H.264 chunks (crf 15, BT.709 tags): thousands of PNG frames fill a small drive.
+- TESTED (failed look): numpy debris (7,500 grains, leaves, clods) pulled by a 1/r^2 hole, seen from 24 m: the gravel
+  is sub-pixel and sprite dust merges into a flat brown wall. Angular size decides, not particle count: small-scale
+  destruction needs volumetric dust and a telephoto from >= 100 m.
+- STUDIED (time-lapse practice): real cloud time-lapses use 0.5-3 s intervals (x12-x72 at 24 fps) and a shutter of
+  about half the interval (180 deg); sharp frames of fast clouds look choppy. At x20,000 (an Earth day in ~5 s) a cloud
+  moves km per frame: use a 180-deg shutter (sub-samples over half the interval), octaves drifting slightly differently
+  so the deck morphs, and ramp the speed up from a legible x600.
+- STUDIED (computed): under a ~3,000 K star the sky looking INTO the star is mostly aerosol forward scatter in the
+  star's own colour; with 60 % chromatic adaptation it reads brown, not pale grey-blue (0.6 -> 0.8 moved blue by
+  7 levels). Brown is dark orange: lift the exposure so it reads cream; judge adaptation on the real plate.
+- TESTED (synthetic): a stellar flare = a hot blackbody added to the quiet star, plus an eye adaptation state
+  integrated over the whole video (fast up, slow down, reset at a flash-forward cut), gives the flash and the slow
+  recovery with no fake effect. Draw a resolved sun with its own highlight curve, or its glare flattens it to a blob.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):
