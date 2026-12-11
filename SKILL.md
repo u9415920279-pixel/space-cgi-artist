@@ -545,6 +545,12 @@ TESTED on our own comp (numpy sky, sky-only test plates, 360-1080 px):
 - TESTED (trap): a "full Moons" counter is the promise device for a brightening: Day 1 brighter than Venus -> 10,000
   full Moons exactly when the voice says "ten thousand times" -> 48,000 at the peak. The counter must agree with the
   narration at the moment the number is spoken.
+- TESTED (probe v1, a lake under far mountains): a ridged-noise range (5 octaves, amplitude near the hero spires'
+  height) rendered as a picket fence of equal teeth, doubled by the lake mirror. Check the horizon silhouette BEFORE
+  Blender: for each azimuth take the max elevation angle over the far distances of relief() minus the curvature drop
+  (scripts in the video folder: skyline.py, numpy only, seconds per variant). Fix that worked on the silhouette: fewer
+  ridged octaves at a lower frequency, a broad azimuth envelope (0.65-1.0) for massifs and saddles, and only 2-3 hero
+  spires, grouped, not evenly spaced. (Render check pending.)
 
 ## 3p. A historical sky, a crescent beside a dazzling star, a telescope zoom (1054 supernova look-dev, 2026-12-11)
 - TESTED: astropy has no UT1 before 1962 and its builtin ephemeris (erfa epv00 + moon98) is good from ~1000 AD. For a
@@ -576,6 +582,16 @@ TESTED on our own comp (numpy sky, sky-only test plates, 360-1080 px):
   ragged edge where fingers poke out, [O III] green only in the outer half. 3 rounds: emoji-blob -> flames -> remnant.
 - STUDIED -> used: rock art in a twilight frame faces away from the dawn glow and drops to silhouette; lift the near
   rock (distance < 12-60 m from the mask pass) x2.5 like an eye looking at it, keep the sky exposure.
+- TESTED (probe stills 12-11): with the zoom's x40-60 boost the field stars swelled into golden balls that fought the
+  nebula. Star reduction, as astrophotographers do: the star layer gets only boost^-0.5 of the stretch (and less
+  seeing blur), the nebula keeps all of it.
+- TESTED (stills): a 5-s daylight shot of an empty blue sky with one faint point is dead air. A dark foreground
+  silhouette in a lower corner gives the place at a glance (a Song-hall eave: tile ends along a sweeping edge, a
+  sky-lit fascia, the corner projecting free over the sky, a wind bell on a chain) and the star stays the only object
+  in the sky. A straight cut from the corner down read as a blade; bow the hip line.
+- TESTED (probe v1): a block modelled as a smooth superellipse column with a faint ripple read as a loaf of bread.
+  Sandstone needs a boxier plan (exponent ~4.5), bedding layers 0.45-1.1 m set back/out by a few % with eroded notches
+  at their base, and fractured corners; a bare floor read as a beach - scatter dark sage tufts. (Render check pending.)
 
 ## 3q. A sky lit by giant rings: horns, Earth's shadow with a refracted rim, fireworks (rings New Year look-dev, 2026-12-11)
 - TESTED (geometry): compute the view before writing the script. From 34 S at solar midnight in late December, Earth's
