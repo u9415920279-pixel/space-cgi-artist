@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.25.0, 2026-12-12)
+# Space CGI Artist (living skill, v0.25.1, 2026-12-12)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -868,6 +868,15 @@ STUDIED (YouTube Help / Creator Insider / third-party data, 2025-2026):
   after they end; editing during the test stops it; with no clear winner the first uploaded version stays
   (references/thumb.md, references/algo.md).
 - Order a multi-segment video by rising stakes; never open with the weakest picture right after a big promise.
+- TESTED (making the Long #1 thumbnails, 5 rounds with eyes, learning/2026-12-12-thumbnail-make.md):
+  - Render thumbnail stills from the comp WITHOUT the burned-in label/clock (switch the overlay off): the label is the
+    brightest thing on a still, it fools subject detection, and painting it out next to a glowing Sun leaves boxes.
+  - The words never cover the sky object: two lines in the left third beside it, split labels at the horizon's height;
+    the lower-right corner stays free (duration badge).
+  - Check at 246x138 and 168x94: words at >= ~20 % of the height read at 168 px, 13 % is borderline; a person at ~19 %
+    of the height still reads as a person at 246 px.
+  - Moving a sun between two frames: mask it, rebuild the sky by normalised convolution, add the other sun's excess
+    over ITS local sky (row medians leave stripes). Tint any bloom warm, or an orange sun turns neon yellow-green.
 
 ## 6. Facts
 - Every number on screen is computed (Python) or cited; competitor numbers are often wrong or over-precise.
