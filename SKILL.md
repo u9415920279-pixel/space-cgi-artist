@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.24.0, 2026-12-12)
+# Space CGI Artist (living skill, v0.24.1, 2026-12-12)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -816,6 +816,10 @@ the average view was 96 %. Its sound was an 18 Hz bed, breathing, a heartbeat an
     surface waves would have been unmotivated: the shake ramps over 0.7 s there).
   - A slow-motion entry needs its own cue (a tone falling 220 -> 70 Hz plus a swoosh: onset 6.5x at 1 ms lag); a
     held breath alone is too quiet.
+  - Check AFTER the music too: music cycles timed to a narration put a hit on a glow captioned "in total silence"
+    and the BIG hit on a cut instead of the payoff. Re-time the build -> silence -> hit cycles onto what the viewer
+    SEES, mute the music where silence is the content, one big hit per Short on the payoff (Tanis shake 8.9x on
+    time, 1054 nebula +1.5 -> +13.8 dB).
 
 ## 4. Narration with a local TTS (Kokoro-82M)
 - TESTED: flowing 9-13-word sentences sound better and are heard better than telegraphic lines.
