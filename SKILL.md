@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.27.0, 2026-12-12)
+# Space CGI Artist (living skill, v0.27.1, 2026-12-12)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -895,6 +895,9 @@ STUDIED (YouTube Help / Creator Insider / third-party data, 2025-2026):
   Shorts, pinned comment, community post). Related video, pinned comments, chapters, Test & Compare and clickable
   description links can require advanced features (ID or video verification).
 - Pay off the click within 5-10 s; title card <= 2 s; no logo intro; re-hook mid-video; outro < 25 s.
+- STUDIED (YouTube Help + vendor advice, 12-12): end screen = last 5-20 s, 2 elements (one video + subscribe) over a
+  calm picture; name ONE specific next video, but say it out loud only if it is already out - an element can be
+  swapped after publishing, a spoken line cannot. Read end-screen click rate WITH the retention at the outro.
 - Test & Compare: up to 3 titles and/or thumbnails, judged by watch-time share; up to 2 weeks; Premieres qualify
   after they end; editing during the test stops it; with no clear winner the first uploaded version stays
   (references/thumb.md, references/algo.md).

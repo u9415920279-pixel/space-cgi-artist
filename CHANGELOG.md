@@ -68,3 +68,4 @@
 - 0.26.0 (2026-12-12): 3r++ say-see: anchor picture events to the narration words (temporal contiguity), measured drift of linear stretches.
 - 0.26.1 (2026-12-12): event sounds on named picture events in the long mix (measured 14-15 dB under the voice).
 - 0.27.0 (2026-12-12): 1d a machine with a character in a voiceless Short (non-linguistic utterances from the shared emotion code, on the picture beat, phone-band level; scripts/nlu.py).
+- 0.27.1 (2026-12-12): 5 end screen: last 20 s, 2 elements, a named next video only when it exists (elements are editable, words are not).
