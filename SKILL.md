@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.27.1, 2026-12-12)
+# Space CGI Artist (living skill, v0.28.0, 2026-12-12)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -763,6 +763,25 @@ TESTED on analytic stand-in plates (the Blender plates were still queued); the p
   scene's sun, and use it as a scaled sprite.
 - In a 9:16 frame a cone seen side-on opens UPWARD from the impact: put the body at ~0.39 of the height with a
   wide lens (74 deg) so the fan has sky above it; at 60 deg it ran into the title block.
+
+## 3t. Night skies that survive YouTube compression (study 9, Hawaii 1859 chapter, 2026-12-12)
+STUDIED: CAMBI (Netflix banding index, arXiv 2102.00079; in libvmaf: `-lavfi libvmaf=feature=name=cambi`; 0 = none,
+~5 = visible); banding hurts perceived quality most in dark flat areas and PSNR/VMAF miss it (arXiv 2202.11038);
+GoT "The Long Night" (2019): a fine dark master still broke into blocks on streams.
+TESTED (synthetic sky + 2 real chunks, encoded like YouTube: H.264 3 Mbit/s and VP9 2 Mbit/s at 1080p):
+- Judge a night AFTER the encode, never in the master: per-frame grain scored 0.07 in the master and 13.3 on VP9
+  (worse than dither only, 11.7). The encoder chases changing noise, then smooths it and the bands come back.
+- Grain that holds still is texture to the codec: static grain 0.32 (H.264) / 7.0 (VP9); one pattern held 12
+  frames 0.47 / 6.5, as good as static and still alive. On the real Hawaii chunks held-12 grain cut CAMBI
+  5.5 -> 1.4 and 4.5 -> 0.8 (H.264), 12.4 -> 5.8 (VP9), keeping 83-90 % of the stars.
+  Recipe: rms 2.5 levels, 1.5 px clumps (gaussian), weight max(4L(1-L), 0.35), new pattern every 12 frames, TPDF
+  dither, round (do not truncate).
+- Held grain needs a locked camera; on a moving shot the still pattern slides like a dirty window (move it with the
+  background or use a brighter grade instead).
+- A dark lift bands less on VP9 (2.4) but turned a deep red aurora pink and the sky milky grey: a lift is a grade
+  decision checked by eye, not a codec fix. Beauty first: no lift on that chapter.
+- Prove test variants differ (cmp / hash) before reading a table: a branch bug gave two "different" rows identical
+  files. Notes: learning/2026-12-12-dark-scenes.md.
 
 ## 3b. Modeling (Blender 5.x from Python)
 STUDIED (7 modeling tutorials, read from frames + captions; bpy untested):

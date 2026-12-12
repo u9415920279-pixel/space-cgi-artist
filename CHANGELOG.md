@@ -69,3 +69,4 @@
 - 0.26.1 (2026-12-12): event sounds on named picture events in the long mix (measured 14-15 dB under the voice).
 - 0.27.0 (2026-12-12): 1d a machine with a character in a voiceless Short (non-linguistic utterances from the shared emotion code, on the picture beat, phone-band level; scripts/nlu.py).
 - 0.27.1 (2026-12-12): 5 end screen: last 20 s, 2 elements, a named next video only when it exists (elements are editable, words are not).
+- 0.28.0 (2026-12-12): 3t night skies that survive YouTube compression (CAMBI after a YouTube-like encode; grain held 12 frames beats per-frame grain; lift is a grade call checked by eye; prove test variants differ).
