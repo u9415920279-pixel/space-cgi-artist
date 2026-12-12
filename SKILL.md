@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.24.1, 2026-12-12)
+# Space CGI Artist (living skill, v0.25.0, 2026-12-12)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -685,6 +685,21 @@ TESTED on our own comp (numpy sky, sky-only test plates, 360-1080 px):
   on the telephoto with a squinting eye (exposure x0.2, starting partly adapted) the sky reads blue-white, the white-hot
   patch erupts on the giant disc and the disc is the first fixation. (4) Changing any clock (here the cloud clock)
   moves every derived frame, frame 0 included: re-check the approved glimpse after it (a cloud band slid over the star).
+
+## 3r+. The first 30 seconds of a long video (2026-12-12, Long #1 open rebuilt)
+- STUDIED (YouTube Help + vendor data): Studio's "Intro" = share still watching at 0:30; a high value means the open
+  matched the title/thumbnail promise. Early drop grows with length (Wistia via Async: -4.9 % in the first 2 % of 1-2 min
+  videos, -17.3 % for 5-10 min). Benchmarks (60-70 % at 0:30) are vendor numbers: compare with our own longs.
+- TESTED (eyes on our v1 open): a chapter driver that stretches a Short's window over a long narration can leave the
+  open as ONE slow shot: 27 s of a round Sun, first visible change 8.4 s, the promised tear only at ~24 s (after the
+  Intro window). Check every open with eyes before assembly: first change <= 2 s, no still stretch > 4 s in 0:00-0:30.
+- STUDIED (applied, untested on analytics): open = the promise at frame 0 (the torn Sun), then a preview with ONE
+  shot per coming chapter, cut on the words that name it ("your own backyard" -> Geminids). Cut it from the finished
+  chapters at assembly (build_open.py + open_montage.json): no extra render, frame-exact trims.
+- TESTED (sound_sync on the no-voice bed): give each previewed world its own air and its note in the phone band (Mars'
+  thin-air bed is below 300 Hz: use a wind band; vacuum gets a shimmer, not air): +3..+12 dB at each onset. A tele <->
+  wide cut inside one scene keeps the scene's sound (a new angle is not a new event). sound_sync under-rates events
+  < ~2 s apart (it compares with the +-2 s median): use per-cut phone levels for montages.
 
 ## 3s. Ejecta as a sunlit dust medium; a moving body over static plates (DART hybrid, 7 comp rounds, 2026-12-11)
 TESTED on analytic stand-in plates (the Blender plates were still queued); the physics part is STUDIED:
