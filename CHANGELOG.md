@@ -65,3 +65,4 @@
 - 0.24.1 (2026-12-12): 3c+ check event sounds after the music too; re-time narration-timed music cycles onto visible events, mute where silence is the content.
 - 0.25.0 (2026-12-12): 3r+ the first 30 s of a long video (Intro metric, v1 open measured: first change 8.4 s, promise at 24 s; promise-first + chapter preview montage cut at assembly; per-world preview sounds; sound_sync limit for dense cuts).
 - 0.25.1 (2026-12-12): 5 thumbnail making rules (clean stills without overlays, words beside the object, small-size checks, sun swap by normalised convolution, warm bloom).
+- 0.26.0 (2026-12-12): 3r++ say-see: anchor picture events to the narration words (temporal contiguity), measured drift of linear stretches.

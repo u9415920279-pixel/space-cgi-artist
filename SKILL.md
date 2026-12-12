@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.25.1, 2026-12-12)
+# Space CGI Artist (living skill, v0.26.0, 2026-12-12)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -700,6 +700,16 @@ TESTED on our own comp (numpy sky, sky-only test plates, 360-1080 px):
   thin-air bed is below 300 Hz: use a wind band; vacuum gets a shimmer, not air): +3..+12 dB at each onset. A tele <->
   wide cut inside one scene keeps the scene's sound (a new angle is not a new event). sound_sync under-rates events
   < ~2 s apart (it compares with the +-2 s median): use per-cut phone levels for montages.
+
+## 3r++. Words and pictures in a narrated long video (say-see)
+STUDIED (Mayer temporal contiguity: 8/8 tests, median d = 1.31; Mital et al. 2011: gaze clusters on motion) +
+TESTED on Long #1 (learning/2026-12-12-say-see.md):
+- A Short's comp stretched linearly under new narration drifts off its words: measured +14.7 s (red giant showed 10x
+  while the voice said "a hundred and fifty times"), +9.7 s (Geminid stack), +7.5 s (Mars dusk).
+- Anchor every visible event to the word that names it (long_comp time_map anchors, PCHIP); check with saysee.py.
+  Picture may lead its word by up to 3 s, never lag it by more than 1 s (our window; the source says simultaneous).
+- Events nobody names go in pauses, not under a sentence about something else.
+- Re-check every shot reused by time (montage, thumbnails) after a time map changes.
 
 ## 3s. Ejecta as a sunlit dust medium; a moving body over static plates (DART hybrid, 7 comp rounds, 2026-12-11)
 TESTED on analytic stand-in plates (the Blender plates were still queued); the physics part is STUDIED:
