@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.23.0, 2026-12-12)
+# Space CGI Artist (living skill, v0.24.0, 2026-12-12)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -80,6 +80,8 @@ Run `scripts/caption_lint.py CAPS.json --beats beats.json` before film_finish (e
 - STUDIED: "text sets up, picture pays off" - a NEW caption appearing pulls the eye, so no caption onset from 0.5 s
   before a big event to 1.0 s after it. Put the line before the event ("6 minutes later, the ground shakes" lands
   0.75 s before the shake), or after its first second.
+- STUDIED: block captions, not word-by-word: scrolling word-for-word text drew ~2x the fixations (Martinez & Linder
+  2010). Break lines at phrase boundaries, never after "the / of / in / over" (equal comprehension, higher load).
 - TESTED (lint on 3 Shorts in production): narrated scripts turned 1:1 into captions ran at 15-17 cps, and 3 of 3
   had a caption appearing on a hit. Rewritten to 10-15 cps with >= 1 s of no new text at every hit (0 FAIL, 0 WARN).
 - TO TEST: voiceless vs voiced on this channel (15 scheduled Shorts keep their voice, the new ones have none):
@@ -800,6 +802,20 @@ the average view was 96 %. Its sound was an 18 Hz bed, breathing, a heartbeat an
 - Pipeline: lay the music on the FINISHED mix (voice plus effects). Read the voice files only to find where speech
   is: duck the music 7 dB under it, keep music 8-9 dB under the voice level in the gaps, and check that no silence
   crosses a word before rendering. This retrofits every Short without rewriting its sound script.
+- STUDIED (Ben Burtt, WALL-E): put a sound with everything that moves; build sound and picture together; let a sound
+  change with the state of what makes it; the best sound is the one nobody notices was designed.
+- TESTED (voiceless Tanis + DART, `scripts/sound_sync.py SOUND.wav beats.json`, phone band 300-4000 Hz):
+  - Every visible event needs a sound a PHONE can play: a 25-45 Hz quake rumble left the phone-band level unchanged
+    at the shake (-25.5 dB before and after). Fixed with a rustle + pebble rattle (300-3000 Hz) and a 150-600 Hz blow.
+  - The event's sound must beat the bed in the phone band: the score sat 6-20 dB above every place sound and buried
+    the seiche. Duck the score above ~250 Hz for 1.5 s (6-8 dB) on the event and keep the sub rolling.
+  - A breath before a hit is cut on the REVERBERATED mix: cutting the dry tone 0.35 s early left a 2.6 s reverb tail
+    in the gap. Ducking the wet score gave -27 -> -42 -> -29 dB, which reads as build -> silence -> hit.
+  - The reward lands ON the event: a 4-ping glass chord within 36 ms (+14 dB), not a quiet ping 0.2-0.45 s late.
+  - A visual ramp gets a sound ramp; a visual jolt gets a hit. Read the comp before scoring an event (a hit on the
+    surface waves would have been unmotivated: the shake ramps over 0.7 s there).
+  - A slow-motion entry needs its own cue (a tone falling 220 -> 70 Hz plus a swoosh: onset 6.5x at 1 ms lag); a
+    held breath alone is too quiet.
 
 ## 4. Narration with a local TTS (Kokoro-82M)
 - TESTED: flowing 9-13-word sentences sound better and are heard better than telegraphic lines.

@@ -16,6 +16,8 @@ with film_finish's own font (Segoe UI Semibold 56 px at 1080 wide; wider than 10
 held-too-long (display > 2.6x the 15-cps reading time and > 4 s -> invites re-reading), gaps < 0.15 s (flicker).
 Hits: a new caption must not APPEAR from 0.5 s before a hit to 1.0 s after it (an onset pulls the eye; a caption already
 read does not). "Text sets up, picture pays off": put the line before the event, or after the first second of it.
+Line breaks: a non-final line must not end on an article, preposition, conjunction or possessive ("over the /
+horizon" splits a phrase; eye tracking: viewers prefer syntactic breaks, Gerber-Moron & Szarkowska 2018 JEMR).
 Hits come from --hit T or from beats.json events whose name contains a HIT_KEYS word. Coverage is printed (no rule).
 Exit 1 on any FAIL.
 """
@@ -28,6 +30,10 @@ CAP_FONT, CAP_PX, CAP_FIT = r"C:\Windows\Fonts\seguisb.ttf", 56, 1000   # film_f
 HOLD_X, HOLD_MIN = 2.6, 4.0
 HIT_LEAD, HIT_FREE = 0.5, 1.0
 HIT_KEYS = ("impact", "hit", "explosion", "flash", "seiche", "beads", "reveal", "glow", "shake", "erupt", "blast")
+
+WEAK_END = {"the", "a", "an", "of", "in", "on", "at", "to", "over", "into", "from", "by", "with", "for", "and",
+            "or", "but", "its", "their", "our", "his", "her", "my", "your", "this", "that", "these", "those",
+            "today's", "is", "are", "was", "were"}
 
 
 def line_px(lines):
@@ -76,6 +82,10 @@ def main(argv):
         px = line_px(lines)
         if px is not None and px > CAP_FIT:
             notes.append("WARN widest line %d px > %d: film_finish shrinks the font" % (px, CAP_FIT)); warns += 1
+        for ln in lines[:-1]:
+            w = ln.strip().split()[-1].lower().strip(",.:;") if ln.strip() else ""
+            if w in WEAK_END and not ln.rstrip().endswith((",", ".", ":", ";")):
+                notes.append("WARN line ends on '%s': break at the phrase" % w); warns += 1
         if d < MIN_DUR:
             notes.append("FAIL only %.2f s" % d); fails += 1
         if hold > HOLD_X and d > HOLD_MIN:
