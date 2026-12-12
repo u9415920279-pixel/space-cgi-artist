@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.26.1, 2026-12-12)
+# Space CGI Artist (living skill, v0.27.0, 2026-12-12)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -86,6 +86,25 @@ Run `scripts/caption_lint.py CAPS.json --beats beats.json` before film_finish (e
   had a caption appearing on a hit. Rewritten to 10-15 cps with >= 1 s of no new text at every hit (0 FAIL, 0 WARN).
 - TO TEST: voiceless vs voiced on this channel (15 scheduled Shorts keep their voice, the new ones have none):
   compare stayed-to-watch, average % viewed and end retention by topic type from 12-28.
+
+## 1d. A machine with a character in a voiceless Short (Philae, 2026-12-12)
+Sources: Juslin & Laukka 2003 (Psychol Bull, 104 vocal + 41 music studies: one shared emotion code); Read & Belpaeme
+2014 (HRI: robot non-linguistic utterances are read through the situation; aligned sound + action amplifies) and
+2015/16 (heard as prototypical categories); Scholl & Tremoulet 2000 + Heider & Simmel 1944 (self-propelled change
+reads as alive). `scripts/nlu.py demo OUT.wav` makes 5 utterances and measures them against the intent.
+- STUDIED: the feeling comes from the shared code: joy = fast, high, wide, bright, rising end; sadness/tired = slow,
+  low, narrow, dull, falling, soft; alarm = fast, high, irregular; a rising end = a question.
+- STUDIED: the picture decides how a machine's sound is read. One short utterance per story beat (<= ~5 in 30 s), ON
+  the frame it belongs to, its feeling agreeing with what we see; replace a generic ping there, don't stack on it.
+- STUDIED: show self-propelled change where the facts allow it (Philae's real spin-up after touchdown, flywheel off,
+  ~13 s per turn) - it reads as alive without any sound.
+- MEASURED (nlu.py): a small glassy radio tone (partials 1-3, 7 Hz vibrato, a consonant tick per syllable, log
+  glides) met all 5 cue checks: alarm 2182 Hz / 12.8 syl/s, tired 676 Hz / 2.0 syl/s / centroid 1026 Hz, joy and
+  question end +21 / +36 st/s, uh-oh and tired -18 / -6.7 st/s.
+- MEASURED (Philae mix, phone band 300-4000 Hz): the first gains sat 1-10 dB UNDER the bed (breathing, heart, drone)
+  = gone on a phone; +3.4 to +4.7 dB over it shows each utterance as its own contour. Silences and peak unchanged.
+- Own timbre, never a film robot's voice; the description says the machine's voice is sound design.
+- TO TEST: the owner's ear; after 01-05, retention around the beats vs the voiceless Tanis/DART (n = 1, a hint).
 
 ## 2. Small human figures in landscapes
 - TESTED (2D test on a Mars frame): a 29 px figure reads only against the brightest haze band; in front of rocks
