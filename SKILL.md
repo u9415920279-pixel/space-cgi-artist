@@ -3,7 +3,7 @@ name: space-cgi-artist
 description: Self-improving craft notes for making physically accurate space CGI (Blender 5.x from Python, numpy compositing, local TTS narration) for YouTube Shorts and long videos - frame-0 hooks, small human figures in landscapes, landscape render settings, narration prosody, sound, packaging. Every rule carries its evidence and status (TESTED / STUDIED). Use when planning, modelling, rendering, narrating or packaging a space-sky video, or drawing a human/astronaut figure for one; update it after every lesson.
 ---
 
-# Space CGI Artist (living skill, v0.22.0, 2026-12-11)
+# Space CGI Artist (living skill, v0.23.0, 2026-12-12)
 
 One skill that gets better every time. **After each lesson or each finished video: add or correct a rule here,
 bump the version, add a CHANGELOG line.** A rule moves from STUDIED to TESTED only after it worked in our own render,
@@ -51,18 +51,39 @@ no thresholds. Run `scripts/trap_check.py SHORT_DIR` on beats.json + caps_spec.j
   watch" (Studio only) is the real gate number. Our engaged/views proxy (30-48 %) is diluted by replays.
 - STUDIED: viewed-vs-swiped < 60 % rarely spreads, 70-90 % is where breakouts sit; first second "like a thumbnail".
 - STUDIED, 1 GATE (0-1.5 s): frame 0 = the payoff's most striking moment, moving; 3-10-word text = the surprise; first
-  spoken word <= 0.5 s (a silent opening under the text wastes the gate); words a 10-year-old reads.
+  spoken word <= 0.5 s (a silent opening under the text wastes the gate); words a 10-year-old reads. Voiceless Shorts
+  (owner, 2026-12-12): the first SOUND event <= 0.3 s and the frame-0 caption carries the surprise instead.
 - STUDIED, 2 PROMISE (by 3 s): curiosity needs a SPECIFIC open question - tell the viewer what to wait for and put a
   counter on screen that runs toward it (clock, distance to closest approach, day count, separation closing).
 - STUDIED, 3 PACE: a turn every 3-5 s ("but / then / so"); no silent hold > 0.8 s unless the picture changes hard in
   it; payoff at 75-90 % of the length.
 - STUDIED, 4 LOOP: end <= 1-1.5 s after the payoff (Hoyos: one second cut from the end lifted retention 83 -> 88 %);
-  the last line read aloud must run into the first line; the last picture leads into frame 0.
+  the last line (read aloud, or the last caption in a voiceless Short) must run into the first; the last picture leads
+  into frame 0.
 - TESTED (14 own Shorts, 2026-12-11): a pixel match between the last and first frame did NOT go with average % viewed
   (rho +0.19, p 0.52): the best pixel loop got 84 %, the best viewing (155 %) had no pixel loop but a question loop
   (viewers rewatch to count "five images"). Build the loop in the story, not only in the pixels.
 - TESTED (trap_check on 4 Shorts in production, 2026-12-11): every one ran 1.9-4.0 s past the last word, and the
   Apophis cut opened with 2.3 s of no voice. These are now fixed before render, not after.
+
+## 1c. Voiceless Shorts: captions carry the facts, sound carries the feeling (2026-12-12)
+Sources: Szarkowska & Gerber-Moron 2018 (PLoS ONE, eye tracking at 12/16/20 cps); Mayer's modality principle (17/17
+tests, median d 1.02; failed to replicate on a lightning animation, Erasmus); silent-film intertitle practice.
+Run `scripts/caption_lint.py CAPS.json --beats beats.json` before film_finish (exit 1 on FAIL).
+- STUDIED: with a caption on screen viewers spend ~40-60 % of its time READING it, not watching. Comprehension was
+  equal at 12, 16 and 20 cps, but slow captions get re-read (2 of 3 vs 1 in 5). Read once, then leave: hold about
+  the 15-cps reading time, at most ~2.6x it.
+- STUDIED: animation + voice is understood better than animation + text, most of all when the content is fast and
+  dense (both text and picture use the eyes). Voiceless costs comprehension; shrink the cost, don't ignore it.
+- STUDIED: <= 15 cps for an international feed (same-language norm ~15; fluent readers 17-20; ~28 breaks
+  comprehension). 2 lines (3 at most), one idea per caption, change it on a cut or beat.
+- STUDIED: "text sets up, picture pays off" - a NEW caption appearing pulls the eye, so no caption onset from 0.5 s
+  before a big event to 1.0 s after it. Put the line before the event ("6 minutes later, the ground shakes" lands
+  0.75 s before the shake), or after its first second.
+- TESTED (lint on 3 Shorts in production): narrated scripts turned 1:1 into captions ran at 15-17 cps, and 3 of 3
+  had a caption appearing on a hit. Rewritten to 10-15 cps with >= 1 s of no new text at every hit (0 FAIL, 0 WARN).
+- TO TEST: voiceless vs voiced on this channel (15 scheduled Shorts keep their voice, the new ones have none):
+  compare stayed-to-watch, average % viewed and end retention by topic type from 12-28.
 
 ## 2. Small human figures in landscapes
 - TESTED (2D test on a Mars frame): a 29 px figure reads only against the brightest haze band; in front of rocks
@@ -483,6 +504,11 @@ TESTED (numpy renders + calculation):
   bluer at first, outshines the first for minutes, then fades too. "You'll see them twice" is new AND correct.
 - TESTED: an on-screen clock lives at 90-140 px from the top (1080 wide); captions start at >= 190 px; keep the
   subject between 0.2 and 0.65 of the height. Fade labels with the light they label (alpha from log flux).
+- TESTED (Tanis seiche, 2026-12-12): resize DATA plates (distance, class masks, ids) with NEAREST, never Lanczos or
+  bilinear. Interpolation blended a 3 m stem's distance with the 200 m bar behind it, the stem's world height fell
+  under the rising water and every thin plant got a bright dotted "flooded" outline (Lanczos ringing also speckled
+  the river). Only colour plates are filtered. Check a still of the END state (all effects on) at 1080 px, zoomed on
+  thin foreground objects, before rendering frames.
 
 ## 3m. A point Sun, a giant fixed moon and a thin blue haze (Pluto look-dev, 12 probes, 2026-12-11)
 TESTED on our own comp (sky in numpy, ground from Blender plates, eye adaptation):
